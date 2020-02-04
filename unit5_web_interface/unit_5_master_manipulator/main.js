@@ -40,8 +40,8 @@ let vueApp = new Vue({
                 messageType: 'geometry_msgs/Twist'
             })
             let message = new ROSLIB.Message({
-                linear: { x: 1, y: 0, z: 0, },
-                angular: { x: 0, y: 0, z: 0.5, },
+                linear: { x: 0.1, y: 0, z: 0, },
+                angular: { x: 0, y: 0, z: 0, },
             })
             topic.publish(message)
         },
