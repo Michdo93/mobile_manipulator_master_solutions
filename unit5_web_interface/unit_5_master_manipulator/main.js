@@ -28,6 +28,8 @@ let vueApp = new Vue({
         pubInterval: null,
         // subscriber data
         position: { x: 0, y: 0, z: 0, },
+        battery: 75,
+        bateryBarStyle: "width:50%",
     },
     methods: {
         connect: function() {
@@ -50,6 +52,15 @@ let vueApp = new Vue({
                 })
                 topic.subscribe((message) => {
                     this.position = message.pose.pose.position
+                    console.log(message)
+                })
+                let topic_battery = new ROSLIB.Topic({
+                    ros: this.ros,
+                    name: '/rbkairos/battery_level',
+                    messageType: 'std_msgs/Int32'
+                })
+                topic_battery.subscribe((message) => {
+                    this.battery = message.data
                     console.log(message)
                 })
             })

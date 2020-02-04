@@ -77,6 +77,13 @@
                                 <br>
                                 <span>Z: {{ position.z.toFixed(2) }}</span>
                             </p>
+                            <!--Battery Status-->
+                            <div class="container">
+                                    <h2>Battery Status</h2>
+                                    <div class="progress">
+                                    <div class="progress-bar bg-success" style="bateryBarStyle" id="battery-status">{{ battery }}%</div>
+                                    </div>
+                            </div>
                         </div>
                     </div>
                 </div>
