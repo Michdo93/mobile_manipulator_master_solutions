@@ -23,6 +23,7 @@
 		</div>
 	</header>
 
+	<!-- main content -->
 	<main id="vueApp">
 		<div class="container">
 			<div class="row">
@@ -47,6 +48,8 @@
                             <hr>
                             <p>Some actions for the robot</p>
                             <button class="mt-2 btn btn-primary" :disabled="!connected" @click="sendCommand">Move the robot!</button>
+                            <button class="mt-2 btn btn-primary" :disabled="!connected" @click="turnRight">Turn right!</button>
+                            <button class="mt-2 btn btn-danger" :disabled="!connected" @click="stop">Stop!</button>
                         </div>
                     </div>
                 </div>
@@ -54,15 +57,16 @@
         </div>
     </main>
 
-	<!-- footer -->
-	<footer class="footer mt-auto bg-dark text-light">
-		<div class="container">
-			<h5>page ends here!</h5>
-		</div>
-	</footer>
-	<script src="main.js">
+    <!-- footer -->
+    <footer class="footer mt-auto bg-dark text-light">
+        <div class="container">
+            <h5>page ends here!</h5>
+        </div>
+    </footer>
 
-	</script>
+    <script src="main.js">
+
+    </script>
 </body>
 
 </html>
