@@ -28,8 +28,8 @@ let vueApp = new Vue({
         pubInterval: null,
         // subscriber data
         position: { x: 0, y: 0, z: 0, },
-        battery: 75,
-        bateryBarStyle: "width:50%",
+        battery: 10,
+        bateryBarStyle: "width:10%",
     },
     methods: {
         connect: function() {
@@ -61,6 +61,7 @@ let vueApp = new Vue({
                 })
                 topic_battery.subscribe((message) => {
                     this.battery = message.data
+                    this.bateryBarStyle = "width:" + message.data + "%"
                     console.log(message)
                 })
             })
