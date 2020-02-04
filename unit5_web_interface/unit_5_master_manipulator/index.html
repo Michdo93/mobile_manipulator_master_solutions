@@ -79,9 +79,12 @@
                             </p>
                             <!--Battery Status-->
                             <div class="container">
-                                    <h2>Battery Status</h2>
+                                    <h2 class="bg-success" v-show="!batteryLow">Battery Ok</h2>
+                                    <h2 class="bg-danger" v-show="batteryLow">Battery LOW</h2>
+
                                     <div class="progress">
-                                    <div class="progress-bar bg-success" :style="bateryBarStyle" id="battery-status">{{ battery }}%</div>
+                                    <div class="progress-bar bg-success" :style="bateryBarStyle" id="battery-status" v-show="!batteryLow">{{ battery }}%</div>
+                                    <div class="progress-bar bg-danger" :style="bateryBarStyle" id="battery-status" v-show="batteryLow">{{ battery }}%</div>
                                     </div>
                             </div>
                         </div>

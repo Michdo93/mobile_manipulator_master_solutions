@@ -5,15 +5,15 @@ from std_msgs.msg import Int32
 
 class batteryPublisher(object):
 
-    def __init__(self, depleation_time = 15.0):
+    def __init__(self,time_battery = 5.0):
         self._battery_pub = rospy.Publisher('/rbkairos/battery_level', Int32, queue_size=10)
         self._battery_value = Int32()
         self._max_percentage = 100
-        self._rate = rospy.Rate(2)
+        hz = self._max_percentage / time_battery
+        rospy.loginfo("Hz="+str(hz))
+        self._rate = rospy.Rate(hz)
         self.init_time = rospy.get_time()
         self.now_time = rospy.get_time()
-        # Time that all the battery wil be spent
-        self._depleation_time = depleation_time
 
     def start_battery_depletion(self):
 
@@ -23,22 +23,11 @@ class batteryPublisher(object):
             self._battery_pub.publish(self._battery_value)
             self._rate.sleep()
 
-    def check_battery_level(self):
-        self.now_time = rospy.get_time()
-        delta = self.now_time - self.init_time
-        depletion_battery_percentage = int(delta / self._depleation_time) + 100)
-        if depletion_battery_percentage > 100:
-            battery_percentage = 0
-        else:
-            battery_percentage = 1.0 / depletion_battery_percentage
-
-
-
 
 
 if __name__ == '__main__':
     rospy.init_node('talker', anonymous=True)
-    batepub_object = batteryPublisher(depleation_time = 30.0)
+    batepub_object = batteryPublisher(time_battery = 15.0)
     try:
         batepub_object.start_battery_depletion()
     except rospy.ROSInterruptException:

@@ -30,6 +30,7 @@ let vueApp = new Vue({
         position: { x: 0, y: 0, z: 0, },
         battery: 10,
         bateryBarStyle: "width:10%",
+        batteryLow: false
     },
     methods: {
         connect: function() {
@@ -62,6 +63,11 @@ let vueApp = new Vue({
                 topic_battery.subscribe((message) => {
                     this.battery = message.data
                     this.bateryBarStyle = "width:" + message.data + "%"
+                    if (this.battery < 20) {
+                        this.batteryLow = true
+                    } else {
+                        this.batteryLow = false
+                    }
                     console.log(message)
                 })
             })
