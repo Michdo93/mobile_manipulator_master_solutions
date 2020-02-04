@@ -26,6 +26,8 @@ let vueApp = new Vue({
         },
         // publisher
         pubInterval: null,
+        // subscriber data
+        position: { x: 0, y: 0, z: 0, },
     },
     methods: {
         connect: function() {
@@ -38,7 +40,18 @@ let vueApp = new Vue({
             this.ros.on('connection', () => {
                 this.connected = true
                 console.log('Connection to ROSBridge established!')
+                // define the publisher to cmd_vel
                 this.pubInterval = setInterval(this.publish, 100)
+                // define the subscriber to odometry
+                let topic = new ROSLIB.Topic({
+                    ros: this.ros,
+                    name: '/rbkairos/robotnik_base_control/odom',
+                    messageType: 'nav_msgs/Odometry'
+                })
+                topic.subscribe((message) => {
+                    this.position = message.pose.pose.position
+                    console.log(message)
+                })
             })
             this.ros.on('error', (error) => {
                 console.log('Something went wrong when trying to connect')

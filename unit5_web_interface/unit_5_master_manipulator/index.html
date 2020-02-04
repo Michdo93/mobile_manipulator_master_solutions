@@ -68,6 +68,15 @@
                             <br>
                             <button class="mt-2 btn btn-success" v-if="connected" @click="disconnect">Connected!</button>
                             <button class="mt-2 btn btn-primary" v-else @click="connect">Connect!</button>
+                            <hr>
+                            <p>Subscribing robot Data</p>
+                            <p>
+                                <span>X: {{ position.x.toFixed(2) }}</span>
+                                <br>
+                                <span>Y: {{ position.y.toFixed(2) }}</span>
+                                <br>
+                                <span>Z: {{ position.z.toFixed(2) }}</span>
+                            </p>
                         </div>
                     </div>
                 </div>
