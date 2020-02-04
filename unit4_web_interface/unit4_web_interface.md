@@ -17,4 +17,4 @@ rosbridge_address
 </div>
 
 
-![demo_course_web](demo_course_web.png)
+![demo_course_web](images/demo_course_web.png)
