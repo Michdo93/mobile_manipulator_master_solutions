@@ -34,6 +34,10 @@ let vueApp = new Vue({
         mapViewer: null,
         mapGridClient: null,
         interval: null,
+        // Custom map indicators
+        robotMarkers: [],
+        topics: [],
+        zoom_factor: 10,
     },
     methods: {
         connect: function() {
@@ -78,8 +82,8 @@ let vueApp = new Vue({
 
                 this.mapViewer = new ROS2D.Viewer({
                     divID: 'map',
-                    width: 420,
-                    height: 360
+                    width: 800,
+                    height: 550
                 })
 
                 // Setup the map client.
@@ -89,10 +93,31 @@ let vueApp = new Vue({
                     continuous: true,
                 })
                 // Scale the canvas to fit to the map
+
                 this.mapGridClient.on('change', () => {
-                    this.mapViewer.scaleToDimensions(this.mapGridClient.currentGrid.width, this.mapGridClient.currentGrid.height);
-                    this.mapViewer.shift(this.mapGridClient.currentGrid.pose.position.x, this.mapGridClient.currentGrid.pose.position.y)
+                    this.update_zoom_map()
                 })
+
+                // Custom Map indicator
+                // Setup the map client.
+                var robotMarker = new ROS2D.NavigationArrow({
+                    size: 0.25,
+                    strokeSize: 0.05,
+                    pulse: true,
+                    fillColor: createjs.Graphics.getRGB(1.0, 0.0, 0.0, 0.65)
+                });
+                this.robotMarkers.push(robotMarker)
+                var poseTopic = new ROSLIB.Topic({
+                    ros: this.ros,
+                    name: '/amcl_pose',
+                    messageType: 'geometry_msgs/PoseWithCovarianceStamped'
+                });
+                this.topics.push(poseTopic)
+                this.createFunc('subscribe', poseTopic, robotMarker)
+                // We add al the robot indicators
+                for (let i = 0; i < this.robotMarkers.length; i++) {
+                    this.mapGridClient.rootObject.addChild(this.robotMarkers[i])
+                }
             })
             this.ros.on('error', (error) => {
                 console.log('Something went wrong when trying to connect')
@@ -202,15 +227,51 @@ let vueApp = new Vue({
                 ssl: true,
             })
         },
+
+        createFunc: function(handlerToCall, discriminator, robotMarker) {
+            return discriminator.subscribe(function(pose) {
+                robotMarker.x = pose.pose.pose.position.x
+                robotMarker.y = -pose.pose.pose.position.y
+                var quaZ = pose.pose.pose.orientation.z
+                var degreeZ = 0
+                if (quaZ >= 0) {
+                    degreeZ = quaZ / 1 * 180
+                } else {
+                    degreeZ = (-quaZ) / 1 * 180 + 180
+                };
+                robotMarker.rotation = -degreeZ + 35
+            })
+        },
+        update_zoom_map: function() {
+            // we recreate the map canvas based on the zoom
+            let dim_width = this.mapGridClient.currentGrid.width
+            let dim_height = this.mapGridClient.currentGrid.height
+            console.log(dim_width)
+            console.log(dim_height)
+
+            let grid_position_x = this.mapGridClient.currentGrid.pose.position.x
+            let grid_position_y = this.mapGridClient.currentGrid.pose.position.y
+            console.log(grid_position_x)
+            console.log(grid_position_x)
+
+            this.mapViewer.scaleToDimensions(dim_width / this.zoom_factor, dim_height / this.zoom_factor);
+            this.mapViewer.shift(grid_position_x / this.zoom_factor, grid_position_y / this.zoom_factor)
+        },
+    },
+
+    watch: {
+        zoom_factor: function() {
+            this.update_zoom_map();
+        }
     },
     mounted() {
         // page is ready
         window.addEventListener('mouseup', this.stopDrag)
         // map
         this.intervalMap = setInterval(() => {
-        if (this.ros != null && this.ros.isConnected) {
-            this.ros.getNodes((data) => { }, (error) => { })
-        }
-    }, 10000)
+            if (this.ros != null && this.ros.isConnected) {
+                this.ros.getNodes((data) => { }, (error) => { })
+            }
+        }, 10000)
     },
 })
