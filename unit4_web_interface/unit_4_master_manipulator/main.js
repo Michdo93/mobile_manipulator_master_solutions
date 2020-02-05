@@ -106,8 +106,9 @@ let vueApp = new Vue({
                     size: 0.25,
                     strokeSize: 0.05,
                     pulse: true,
-                    fillColor: createjs.Graphics.getRGB(1.0, 0.0, 0.0, 0.65)
+                    fillColor: createjs.Graphics.getRGB(255, 0, 0, 1.0)
                 });
+
                 this.robotMarkers.push(robotMarker)
                 var poseTopic = new ROSLIB.Topic({
                     ros: this.ros,
@@ -233,18 +234,21 @@ let vueApp = new Vue({
         },
 
         update_zoom_map: function() {
-            // we recreate the map canvas based on the zoom
-            let dim_width = this.mapGridClient.currentGrid.width
-            let dim_height = this.mapGridClient.currentGrid.height
-            let grid_position_x = this.mapGridClient.currentGrid.pose.position.x
-            let grid_position_y = this.mapGridClient.currentGrid.pose.position.y
+            try {
+                // we recreate the map canvas based on the zoom
+                let dim_width = this.mapGridClient.currentGrid.width
+                let dim_height = this.mapGridClient.currentGrid.height
+                let grid_position_x = this.mapGridClient.currentGrid.pose.position.x
+                let grid_position_y = this.mapGridClient.currentGrid.pose.position.y
 
-            this.mapViewer.scaleToDimensions(dim_width / this.zoom_factor, dim_height / this.zoom_factor);
-            //this.mapViewer.shift((grid_position_x / this.zoom_factor) + this.map_x_axis_displacement, (grid_position_y / this.zoom_factor) + this.map_y_axis_displacement)
+                this.mapViewer.scaleToDimensions(dim_width / this.zoom_factor, dim_height / this.zoom_factor);
+                this.mapViewer.shift((grid_position_x / this.zoom_factor) + this.map_x_axis_displacement, (grid_position_y / this.zoom_factor) - this.map_y_axis_displacement)
 
-            console.log(this.map_x_axis_displacement)
-            console.log(this.map_y_axis_displacement)
-            this.mapViewer.shift((grid_position_x + this.map_x_axis_displacement) / this.zoom_factor, (grid_position_y + this.map_y_axis_displacement) / this.zoom_factor)
+            }
+            catch (err) {
+                console.log("Map data not ready yet...")
+            }
+
         },
 
         createFunc(handlerToCall, discriminator, robotMarker) {
@@ -264,10 +268,6 @@ let vueApp = new Vue({
 
                 this.map_x_axis_displacement = robotMarker.x
                 this.map_y_axis_displacement = robotMarker.y
-                console.log("IN HANDLER Start")
-                console.log(this.map_x_axis_displacement)
-                console.log(this.map_y_axis_displacement)
-                console.log("IN HANDLER END")
             })
         },
 
