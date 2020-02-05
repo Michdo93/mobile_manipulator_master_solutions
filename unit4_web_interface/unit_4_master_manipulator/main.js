@@ -40,6 +40,14 @@ let vueApp = new Vue({
         zoom_factor: 10,
         map_x_axis_displacement: 0,
         map_y_axis_displacement: 0,
+        //Action variables
+        goal: null,
+        action: {
+            goal: { total: 0 },
+            feedback: { progress: 0 },
+            result: { result: 0 },
+            status: { status: 0, text: '' },
+        }
     },
     methods: {
         connect: function() {
@@ -122,6 +130,8 @@ let vueApp = new Vue({
                     this.mapGridClient.rootObject.addChild(this.robotMarkers[i])
                 }
                 this.updateMapInterval = setInterval(this.update_zoom_map, 100)
+
+
             })
             this.ros.on('error', (error) => {
                 console.log('Something went wrong when trying to connect')
@@ -269,6 +279,40 @@ let vueApp = new Vue({
                 this.map_x_axis_displacement = robotMarker.x
                 this.map_y_axis_displacement = robotMarker.y
             })
+        },
+
+        // Action function
+        sendGoal: function() {
+            let actionClient = new ROSLIB.ActionClient({
+                ros: this.ros,
+                serverName: '/rb_kairos_action_service_as',
+                actionName: 'unit_4_web_interface_pkg/RBKairosAction'
+            })
+
+            this.goal = new ROSLIB.Goal({
+                actionClient: actionClient,
+                goalMessage: {
+                    total: this.action.goal.total
+                }
+            })
+
+            this.goal.on('status', (status) => {
+                this.action.status = status
+            })
+
+            this.goal.on('feedback', (feedback) => {
+                this.action.feedback = feedback
+            })
+
+            this.goal.on('result', (result) => {
+                this.action.result = result
+            })
+
+            this.goal.send()
+        },
+
+        cancelGoal: function() {
+            this.goal.cancel()
         },
 
     },
