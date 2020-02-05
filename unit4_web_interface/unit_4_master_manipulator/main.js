@@ -3,7 +3,7 @@ let vueApp = new Vue({
     data: {
         // ros connection
         ros: null,
-        rosbridge_address: 'wss://i-0734dfc7411934198.robotigniteacademy.com/rosbridge/',
+        rosbridge_address: 'wss://i-002ae4435c825fbfe.robotigniteacademy.com/rosbridge/',
         connected: false,
         // page content
         menu_title: 'Connection',
@@ -53,7 +53,7 @@ let vueApp = new Vue({
                 })
                 topic.subscribe((message) => {
                     this.position = message.pose.pose.position
-                    console.log(message)
+                    //console.log(message)
                 })
                 let topic_battery = new ROSLIB.Topic({
                     ros: this.ros,
@@ -70,6 +70,7 @@ let vueApp = new Vue({
                     }
                     console.log(message)
                 })
+                this.setCamera()
             })
             this.ros.on('error', (error) => {
                 console.log('Something went wrong when trying to connect')
@@ -79,6 +80,7 @@ let vueApp = new Vue({
                 this.connected = false
                 console.log('Connection to ROSBridge was closed!')
                 clearInterval(this.pubInterval)
+                document.getElementById('divCamera').innerHTML = ''
             })
         },
         publish: function() {
@@ -145,6 +147,21 @@ let vueApp = new Vue({
         resetJoystickVals() {
             this.joystick.vertical = 0
             this.joystick.horizontal = 0
+        },
+        setCamera: function() {
+            let without_wss = this.rosbridge_address.split('wss://')[1]
+            console.log(without_wss)
+            let domain = without_wss.split('/')[0]
+            console.log(domain)
+            let host = domain + '/cameras'
+            let viewer = new MJPEGCANVAS.Viewer({
+                divID: 'divCamera',
+                host: host,
+                width: 320,
+                height: 240,
+                topic: '/rbkairos/front_rgbd_camera/rgb/',
+                ssl: true,
+            })
         },
     },
     mounted() {
