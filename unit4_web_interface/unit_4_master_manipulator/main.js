@@ -30,7 +30,10 @@ let vueApp = new Vue({
         position: { x: 0, y: 0, z: 0, },
         battery: 10,
         bateryBarStyle: "width:10%",
-        batteryLow: false
+        batteryLow: false,
+        mapViewer: null,
+        mapGridClient: null,
+        interval: null,
     },
     methods: {
         connect: function() {
@@ -72,6 +75,24 @@ let vueApp = new Vue({
                 })
                 this.setCamera()
                 this.setCamera2()
+
+                this.mapViewer = new ROS2D.Viewer({
+                    divID: 'map',
+                    width: 420,
+                    height: 360
+                })
+
+                // Setup the map client.
+                this.mapGridClient = new ROS2D.OccupancyGridClient({
+                    ros: this.ros,
+                    rootObject: this.mapViewer.scene,
+                    continuous: true,
+                })
+                // Scale the canvas to fit to the map
+                this.mapGridClient.on('change', () => {
+                    this.mapViewer.scaleToDimensions(this.mapGridClient.currentGrid.width, this.mapGridClient.currentGrid.height);
+                    this.mapViewer.shift(this.mapGridClient.currentGrid.pose.position.x, this.mapGridClient.currentGrid.pose.position.y)
+                })
             })
             this.ros.on('error', (error) => {
                 console.log('Something went wrong when trying to connect')
@@ -82,6 +103,8 @@ let vueApp = new Vue({
                 console.log('Connection to ROSBridge was closed!')
                 clearInterval(this.pubInterval)
                 document.getElementById('divCamera').innerHTML = ''
+                document.getElementById('divCamera2').innerHTML = ''
+                document.getElementById('map').innerHTML = ''
             })
         },
         publish: function() {
@@ -183,5 +206,11 @@ let vueApp = new Vue({
     mounted() {
         // page is ready
         window.addEventListener('mouseup', this.stopDrag)
+        // map
+        this.intervalMap = setInterval(() => {
+        if (this.ros != null && this.ros.isConnected) {
+            this.ros.getNodes((data) => { }, (error) => { })
+        }
+    }, 10000)
     },
 })
