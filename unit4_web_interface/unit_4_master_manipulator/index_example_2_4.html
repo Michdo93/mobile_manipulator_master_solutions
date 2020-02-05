@@ -4,6 +4,10 @@
 	<title>My first web page for ROS!</title>
 	<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T"
 	 crossorigin="anonymous">
+
+	<script src="https://cdn.jsdelivr.net/npm/vue/dist/vue.js">
+
+	</script>
 </head>
 
 <body class="d-flex flex-column h-100">
@@ -18,22 +22,22 @@
 	</header>
 
 	<!-- main content -->
-	<main>
+	<main id="vueApp">
 		<div class="container">
 			<div class="row">
-				<div class="col-4">
+				<div class="col-md-4">
 					<div class="card">
 						<div class="card-body">
-							<h3>Menu</h3>
+							<h3>{{ menu_title }}</h3>
 							<p>This is the left side of my web page. It occupies 33% of the total width</p>
 						</div>
 					</div>
 				</div>
-				<div class="col-8">
+				<div class="col-md-8">
 					<div class="card">
 						<div class="card-body">
-							<h2 class="text-center">Main content</h2>
-							<p>Here it goes the main content of my web page.</p>
+							<h2 class="text-center">{{ main_title }}</h2>
+							<p>Here it goes the main content of my first web page, able to control ROS robots using web tools!</p>
 						</div>
 					</div>
 				</div>
@@ -47,6 +51,9 @@
 			<h5>page ends here!</h5>
 		</div>
 	</footer>
+	<script src="main.js">
+
+	</script>
 </body>
 
 </html>
