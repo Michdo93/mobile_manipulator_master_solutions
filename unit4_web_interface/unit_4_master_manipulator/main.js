@@ -71,6 +71,7 @@ let vueApp = new Vue({
                     console.log(message)
                 })
                 this.setCamera()
+                this.setCamera2()
             })
             this.ros.on('error', (error) => {
                 console.log('Something went wrong when trying to connect')
@@ -159,7 +160,22 @@ let vueApp = new Vue({
                 host: host,
                 width: 320,
                 height: 240,
-                topic: '/rbkairos/front_rgbd_camera/rgb/',
+                topic: '/rbkairos/front_rgbd_camera/rgb/image_raw',
+                ssl: true,
+            })
+        },
+        setCamera2: function() {
+            let without_wss = this.rosbridge_address.split('wss://')[1]
+            console.log(without_wss)
+            let domain = without_wss.split('/')[0]
+            console.log(domain)
+            let host = domain + '/cameras'
+            let viewer = new MJPEGCANVAS.Viewer({
+                divID: 'divCamera2',
+                host: host,
+                width: 320,
+                height: 240,
+                topic: '/rbkairos/arm_rgbd_camera/rgb/image_raw',
                 ssl: true,
             })
         },
