@@ -159,7 +159,7 @@ let vueApp = new Vue({
                 host: host,
                 width: 320,
                 height: 240,
-                topic: '/rbkairos/front_rgbd_camera/rgb/',
+                topic: '/rbkairos/front_rgbd_camera/rgb/image_raw',
                 ssl: true,
             })
         },
