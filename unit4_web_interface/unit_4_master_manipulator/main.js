@@ -38,6 +38,8 @@ let vueApp = new Vue({
         robotMarkers: [],
         topics: [],
         zoom_factor: 10,
+        map_x_axis_displacement: 0,
+        map_y_axis_displacement: 0,
     },
     methods: {
         connect: function() {
@@ -118,6 +120,7 @@ let vueApp = new Vue({
                 for (let i = 0; i < this.robotMarkers.length; i++) {
                     this.mapGridClient.rootObject.addChild(this.robotMarkers[i])
                 }
+                this.updateMapInterval = setInterval(this.update_zoom_map, 100)
             })
             this.ros.on('error', (error) => {
                 console.log('Something went wrong when trying to connect')
@@ -127,6 +130,7 @@ let vueApp = new Vue({
                 this.connected = false
                 console.log('Connection to ROSBridge was closed!')
                 clearInterval(this.pubInterval)
+                clearInterval(this.updateMapInterval)
                 document.getElementById('divCamera').innerHTML = ''
                 document.getElementById('divCamera2').innerHTML = ''
                 document.getElementById('map').innerHTML = ''
@@ -228,10 +232,26 @@ let vueApp = new Vue({
             })
         },
 
-        createFunc: function(handlerToCall, discriminator, robotMarker) {
-            return discriminator.subscribe(function(pose) {
+        update_zoom_map: function() {
+            // we recreate the map canvas based on the zoom
+            let dim_width = this.mapGridClient.currentGrid.width
+            let dim_height = this.mapGridClient.currentGrid.height
+            let grid_position_x = this.mapGridClient.currentGrid.pose.position.x
+            let grid_position_y = this.mapGridClient.currentGrid.pose.position.y
+
+            this.mapViewer.scaleToDimensions(dim_width / this.zoom_factor, dim_height / this.zoom_factor);
+            //this.mapViewer.shift((grid_position_x / this.zoom_factor) + this.map_x_axis_displacement, (grid_position_y / this.zoom_factor) + this.map_y_axis_displacement)
+
+            console.log(this.map_x_axis_displacement)
+            console.log(this.map_y_axis_displacement)
+            this.mapViewer.shift((grid_position_x + this.map_x_axis_displacement) / this.zoom_factor, (grid_position_y + this.map_y_axis_displacement) / this.zoom_factor)
+        },
+
+        createFunc(handlerToCall, discriminator, robotMarker) {
+            return discriminator.subscribe((pose) => {
                 robotMarker.x = pose.pose.pose.position.x
                 robotMarker.y = -pose.pose.pose.position.y
+
                 var quaZ = pose.pose.pose.orientation.z
                 var degreeZ = 0
                 if (quaZ >= 0) {
@@ -239,31 +259,20 @@ let vueApp = new Vue({
                 } else {
                     degreeZ = (-quaZ) / 1 * 180 + 180
                 };
-                robotMarker.rotation = -degreeZ + 35
+                //robotMarker.rotation = -degreeZ + 35
+                robotMarker.rotation = -degreeZ
+
+                this.map_x_axis_displacement = robotMarker.x
+                this.map_y_axis_displacement = robotMarker.y
+                console.log("IN HANDLER Start")
+                console.log(this.map_x_axis_displacement)
+                console.log(this.map_y_axis_displacement)
+                console.log("IN HANDLER END")
             })
         },
-        update_zoom_map: function() {
-            // we recreate the map canvas based on the zoom
-            let dim_width = this.mapGridClient.currentGrid.width
-            let dim_height = this.mapGridClient.currentGrid.height
-            console.log(dim_width)
-            console.log(dim_height)
 
-            let grid_position_x = this.mapGridClient.currentGrid.pose.position.x
-            let grid_position_y = this.mapGridClient.currentGrid.pose.position.y
-            console.log(grid_position_x)
-            console.log(grid_position_x)
-
-            this.mapViewer.scaleToDimensions(dim_width / this.zoom_factor, dim_height / this.zoom_factor);
-            this.mapViewer.shift(grid_position_x / this.zoom_factor, grid_position_y / this.zoom_factor)
-        },
     },
 
-    watch: {
-        zoom_factor: function() {
-            this.update_zoom_map();
-        }
-    },
     mounted() {
         // page is ready
         window.addEventListener('mouseup', this.stopDrag)
