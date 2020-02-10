@@ -3,6 +3,7 @@
 import rospy
 from geometry_msgs.msg import Twist
 from nav_msgs.msg import Odometry
+from tf.transformations import euler_from_quaternion
 
 class RBKairosMover(object):
 
@@ -23,7 +24,7 @@ class RBKairosMover(object):
 
 
         # Odometry subscriber
-        self._odom = self._check_odom_ready()
+        self._odom_pose = self._check_odom_ready()
         rospy.Subscriber(self._odometry_topic_name, Odometry, self._odom_callback)
 
     def _check_cmd_vel_pub(self):
@@ -54,17 +55,82 @@ class RBKairosMover(object):
             except:
                 rospy.logerr("Current "+self._odometry_topic_name+" not ready yet, retrying for getting odom")
 
-        return odom_value
+        return odom_value.pose.pose
 
 
     def _odom_callback(self, data):
-        self._odom = data
+        self._odom_pose = data.pose.pose
+
+    def get_x_y_yaw(self, odom_pose):
+        """
+        It gets for us the x, y and yaw form a pose message
+        """
+        x_value = self._odom_pose.position.x
+        y_value = self._odom_pose.position.y
+
+        orientation_list = [self._odom_pose.orientation.x, self._odom_pose.orientation.y, self._odom_pose.orientation.z, self._odom_pose.orientation.w]
+        (roll, pitch, yaw) = euler_from_quaternion (orientation_list)
+
+        return x_value, y_value, yaw
 
 
-    def check_movement(self, delta_x = 0.0, delta_y = 0.0, delta_angular = 0.0):
+    def check_movement(self, delta_x = None, delta_y = None, delta_angular = None):
         """
         Check that the x,y an dangular values have changes from first call the delta given
+        When None this value wont be considered
+        delta_x = None
+        delta_y = None
+        delta_angular = None
         """
+        x0_value, y0_value, yaw0 = self.get_x_y_yaw(self._odom_pose)
+        movement_achieved = False
+        rate = rospy.Rate(10)  # 10hz
+
+        while not movement_achieved and not rospy.is_shutdown():
+            x1_value, y1_value, yaw1 = self.get_x_y_yaw(self._odom_pose)
+
+            if delta_x:
+                xdelta_value = x1_value - x0_value
+                if delta_x >= 0
+                    # Positive value
+                    movement_achieved = movement_achieved and (xdelta_value >= delta_x)
+                else:
+                    # Negative Value
+                    movement_achieved = movement_achieved and (xdelta_value < delta_x)
+            else:
+                pass
+
+            if delta_y:
+                ydelta_value = y1_value - y0_value
+                if delta_y >= 0
+                    # Positive value
+                    movement_achieved = movement_achieved and (ydelta_value >= delta_y)
+                else:
+                    # Negative Value
+                    movement_achieved = movement_achieved and (ydelta_value < delta_y)
+            else:
+                pass
+
+
+            if delta_angular:
+                yaw_delta_value = yaw1 - yaw0
+                if delta_y >= 0
+                    # Positive value
+                    movement_achieved = movement_achieved and (yaw_delta_value >= delta_angular)
+                else:
+                    # Negative Value
+                    movement_achieved = movement_achieved and (yaw_delta_value < delta_angular)
+            else:
+                pass
+
+
+            try:
+                rate.sleep()
+            except rospy.ROSInterruptException:
+                # This is to avoid error when world is reseted, time when backwards.
+                pass
+
+        
 
 
 
