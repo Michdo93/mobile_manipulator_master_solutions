@@ -151,7 +151,7 @@ class RBKairosMover(object):
         Move RB-Kairos in a square
         """
 
-    def move_rbkairos(self,dir,time, distance, l_speed=0.5, a_speed=0.5):
+    def move_rbkairos(self,dir, distance, l_speed=0.5, a_speed=0.5):
 
         lin_x = 0.0
         delta_x_distance = None
@@ -186,9 +186,9 @@ class RBKairosMover(object):
         self._movement_class.linear.y = lin_y
         self._movement_class.angular.x = ang_z
 
-        self.pub.publish(self._movement_class)
+        self._cmd_vel_pub.publish(self._movement_class)
         self.check_movement(delta_x = delta_x_distance, delta_y = delta_y_distance, delta_angular = delta_angular_distance)
-        self.pub.publish(self._movement_class_stop)
+        self._cmd_vel_pub.publish(self._movement_class_stop)
 
 
 
@@ -203,8 +203,20 @@ def odometry_check_test():
     rbkairos_movement.check_movement(delta_angular=-1.57)
 
 
+def move_square_test():
+    rospy.init_node('talker', anonymous=True, log_level=rospy.DEBUG)
+    rbkairos_movement = RBKairosMover()
+
+    square_side = 1.0
+
+    rbkairos_movement.move_rbkairos(dir="forwards", distance=square_side)
+    rbkairos_movement.move_rbkairos(dir="left", distance=square_side)
+    rbkairos_movement.move_rbkairos(dir="backwards", distance=square_side)
+    rbkairos_movement.move_rbkairos(dir="right", distance=square_side)
+
+
 if __name__ == '__main__':
     try:
-        odometry_check_test()
+        move_square_test()
     except rospy.ROSInterruptException:
         pass
