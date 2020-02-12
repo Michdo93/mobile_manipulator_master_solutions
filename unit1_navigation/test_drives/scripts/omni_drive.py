@@ -87,6 +87,8 @@ class RBKairosMover(object):
         rate = rospy.Rate(10)  # 10hz
 
         while not movement_achieved and not rospy.is_shutdown():
+            rospy.logerr("Movement NOT ACHIEVED")
+
             x1_value, y1_value, yaw1 = self.get_x_y_yaw(self._odom_pose)
 
             if delta_x:
@@ -130,7 +132,12 @@ class RBKairosMover(object):
                 # This is to avoid error when world is reseted, time when backwards.
                 pass
 
-        
+        if movement_achieved:
+            rospy.loginfo("Movement Achived")
+        else:
+            rospy.logerr("Movement NOT ACHIEVED")
+
+        return movement_achieved
 
 
 
@@ -171,18 +178,16 @@ class RBKairosMover(object):
 
 
 
-def talker():
-    pub = rospy.Publisher('chatter', String, queue_size=10)
+def odometry_check_test():
     rospy.init_node('talker', anonymous=True)
+    rbkairos_movement = RBKairosMover()
     rate = rospy.Rate(10) # 10hz
     while not rospy.is_shutdown():
-        hello_str = "hello world %s" % rospy.get_time()
-        rospy.loginfo(hello_str)
-        pub.publish(hello_str)
+        rbkairos_movement.check_movement(delta_x=1.0)
         rate.sleep()
 
 if __name__ == '__main__':
     try:
-        talker()
+        odometry_check_test()
     except rospy.ROSInterruptException:
         pass
