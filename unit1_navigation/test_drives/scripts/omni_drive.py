@@ -11,10 +11,10 @@ class RBKairosMover(object):
 
         if not real_robot:
             self._cmd_vel_topic_name = "/summit_xl_control/omni/cmd_vel"
-            self._odometry_topic_name = "/summit_xl/odom"
+            self._odometry_topic_name = "/rbkairos/robotnik_base_control/odom"
         else:
-            self._cmd_vel_topic_name = "/rb_kairos_real/omni/cmd_vel"
-            self._odometry_topic_name = "/rb_kairos_real/odom"
+            self._cmd_vel_topic_name = "/robot/pad_teleop/cmd_vel"
+            self._odometry_topic_name = "/rbkairos/robotnik_base_control/odom"
 
         self._movement_class = Twist()
         self._movement_class_stop = Twist()
@@ -93,38 +93,43 @@ class RBKairosMover(object):
 
             if delta_x:
                 xdelta_value = x1_value - x0_value
-                if delta_x >= 0
+                rospy.loginfo("xdelta_value="+str(xdelta_value))
+                if delta_x >= 0:
                     # Positive value
-                    movement_achieved = movement_achieved and (xdelta_value >= delta_x)
+                    delta_x_ok = (xdelta_value >= delta_x)
                 else:
                     # Negative Value
-                    movement_achieved = movement_achieved and (xdelta_value < delta_x)
+                    delta_x_ok = (xdelta_value <= delta_x)
             else:
-                pass
+                delta_x_ok = True
 
             if delta_y:
                 ydelta_value = y1_value - y0_value
-                if delta_y >= 0
+                rospy.loginfo("ydelta_value="+str(ydelta_value))
+                if delta_y >= 0:
                     # Positive value
-                    movement_achieved = movement_achieved and (ydelta_value >= delta_y)
+                    delta_y_ok = (ydelta_value >= delta_y)
                 else:
                     # Negative Value
-                    movement_achieved = movement_achieved and (ydelta_value < delta_y)
+                    delta_y_ok = (ydelta_value <= delta_y)
             else:
-                pass
+                delta_y_ok = True
 
 
             if delta_angular:
                 yaw_delta_value = yaw1 - yaw0
-                if delta_y >= 0
+                rospy.loginfo("yaw_delta_value="+str(yaw_delta_value))
+                if delta_angular >= 0:
                     # Positive value
-                    movement_achieved = movement_achieved and (yaw_delta_value >= delta_angular)
+                    delta_angular_ok = (yaw_delta_value >= delta_angular)
                 else:
                     # Negative Value
-                    movement_achieved = movement_achieved and (yaw_delta_value < delta_angular)
+                    delta_angular_ok = (yaw_delta_value < delta_angular)
             else:
-                pass
+                delta_angular_ok = True
 
+            # We check if movement achieved
+            movement_achieved = delta_x_ok and delta_y_ok and delta_angular_ok
 
             try:
                 rate.sleep()
@@ -146,24 +151,33 @@ class RBKairosMover(object):
         Move RB-Kairos in a square
         """
 
-    def move_rbkairos(self,dir,time, l_speed=0.5, a_speed=0.5):
+    def move_rbkairos(self,dir,time, distance, l_speed=0.5, a_speed=0.5):
 
         lin_x = 0.0
+        delta_x_distance = None
         lin_y = 0.0
+        delta_y_distance = None
         ang_z = 0.0
+        delta_angular_distance = None
 
-        if dir == "forwards"
+        if dir == "forwards":
             lin_x = l_speed
+            delta_x_distance = distance
         elif dir == "backwards":
             lin_x = -1*l_speed
+            delta_x_distance = -1*distance
         elif dir == "left":
             lin_y = -1*l_speed
+            delta_y_distance = -1*distance
         elif dir == "right":
             lin_y = l_speed
+            delta_y_distance = distance
         elif dir == "turn_right":
             ang_z = -1*a_speed
+            delta_angular_distance = -1*distance
         elif dir == "turn_left":
             ang_z = a_speed
+            delta_angular_distance = distance
         else:
             rospy.logerr("Movement not supported")
 
@@ -173,7 +187,7 @@ class RBKairosMover(object):
         self._movement_class.angular.x = ang_z
 
         self.pub.publish(self._movement_class)
-        self.check_movement(delta_x = , delta_y = , delta_angular = )
+        self.check_movement(delta_x = delta_x_distance, delta_y = delta_y_distance, delta_angular = delta_angular_distance)
         self.pub.publish(self._movement_class_stop)
 
 
@@ -181,10 +195,13 @@ class RBKairosMover(object):
 def odometry_check_test():
     rospy.init_node('talker', anonymous=True)
     rbkairos_movement = RBKairosMover()
-    rate = rospy.Rate(10) # 10hz
-    while not rospy.is_shutdown():
-        rbkairos_movement.check_movement(delta_x=1.0)
-        rate.sleep()
+    rbkairos_movement.check_movement(delta_x=1.0)
+    rbkairos_movement.check_movement(delta_x=-1.0)
+    rbkairos_movement.check_movement(delta_y=1.0)
+    rbkairos_movement.check_movement(delta_y=-1.0)
+    rbkairos_movement.check_movement(delta_angular=1.57)
+    rbkairos_movement.check_movement(delta_angular=-1.57)
+
 
 if __name__ == '__main__':
     try:
