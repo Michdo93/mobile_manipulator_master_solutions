@@ -10,7 +10,7 @@
 
    <!--Run Amcl node -->
    <node pkg="amcl" type="amcl" name="amcl" output="screen">
-        <remap from ="scan" to="/robot/front_laser/scan"/>
+        <remap from ="scan" to="/robot/merged_laser/scan"/>
         <remap from ="cmd_vel" to="/robot/robotnik_base_control/cmd_vel"/>
         <remap from ="amcl_pose" to="/robot/amcl_pose"/>
         <!-- Publish scans from best pose at a max of 10 Hz -->

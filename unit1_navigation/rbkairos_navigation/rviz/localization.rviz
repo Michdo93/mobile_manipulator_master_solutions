@@ -295,7 +295,7 @@ Visualization Manager:
       Size (Pixels): 3
       Size (m): 0.100000001
       Style: Flat Squares
-      Topic: /robot/front_laser/scan
+      Topic: /robot/merged_laser/scan
       Unreliable: false
       Use Fixed Frame: true
       Use rainbow: true

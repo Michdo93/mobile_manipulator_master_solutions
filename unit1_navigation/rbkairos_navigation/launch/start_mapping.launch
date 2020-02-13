@@ -1,7 +1,7 @@
 <launch>
     <node pkg="gmapping" type="slam_gmapping" name="slam_gmapping" output="screen">
 
-      <remap from="scan" to ="/robot/front_laser/scan"/>
+      <remap from="scan" to ="/robot/merged_laser/scan"/>
       <param name="base_frame" value="robot_base_footprint"/>
       <param name="odom_frame" value="robot_odom"/>
       <param name="map_udpate_interval" value="5.0"/>

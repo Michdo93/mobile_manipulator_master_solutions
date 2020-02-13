@@ -4,10 +4,10 @@
     <!-- Run the map server -->
     <!-- If its Simulated robot-->
     <arg name="map_file" default="$(find rbkairos_navigation)/maps/my_map.yaml" unless="$(arg real_robot)"/>
-    <arg name="laser_topic" default="/robot/front_laser/scan" unless="$(arg real_robot)"/>
+    <arg name="laser_topic" default="/robot/merged_laser/scan" unless="$(arg real_robot)"/>
     <!-- If its Real robot-->
     <arg name="map_file" default="$(find rbkairos_navigation)/maps/env1_topfloor.yaml"  if="$(arg real_robot)"/>
-    <arg name="laser_topic" default="/real_robot/front_laser/scan" if="$(arg real_robot)"/>
+    <arg name="laser_topic" default="/real_robot/merged_laser/scan" if="$(arg real_robot)"/>
 
    <!-- Run the map server -->
    <include file="$(find rbkairos_navigation)/launch/map_provider.launch">

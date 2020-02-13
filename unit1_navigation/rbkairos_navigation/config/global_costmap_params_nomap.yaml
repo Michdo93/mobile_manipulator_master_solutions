@@ -1,0 +1,12 @@
+global_costmap:
+  global_frame: /robot_odom
+  robot_base_frame: /robot_base_footprint
+  static_map: false
+  rolling_window: true
+  width: 50
+  height: 50
+
+
+  plugins:
+  - {name: obstacle_layer,         type: "costmap_2d::VoxelLayer"}
+  - {name: inflation_layer,         type: "costmap_2d::InflationLayer"}

@@ -10,7 +10,7 @@ inflation_layer:
 
 obstacle_layer:
   observation_sources: hokuyo_laser
-  hokuyo_laser: {sensor_frame: robots_front_laser_base_link, data_type: LaserScan, topic: /robot/front_laser/scan, marking: true, clearing: true}
+  hokuyo_laser: {sensor_frame: robot_front_laser_base_link, data_type: LaserScan, topic: /robot/merged_laser/scan, marking: true, clearing: true}
 
 static:
   map_topic: /map

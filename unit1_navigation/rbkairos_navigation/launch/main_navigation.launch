@@ -1,0 +1,9 @@
+<launch>
+
+    <rosparam file="$(find rbkairos_navigation)/spots/spots.yaml" command="load" />
+
+    <node pkg="rbkairos_navigation" type="move_base_class.py" name="send_coordinates_node" output="screen">
+
+    </node>
+
+</launch>

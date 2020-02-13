@@ -1,8 +1,12 @@
 <launch>
+
+    <!--- Set navigation with or without map -->
+    <arg name="navigate_with_map" default="false"/>
+
     <arg name="real_robot" default="false"/>
 
     <!--- Run AMCL -->
-    <include file="$(find rbkairos_navigation)/launch/start_localization_5_1_5.launch" >
+    <include file="$(find rbkairos_navigation)/launch/start_localization_5_1_5.launch" if="$(arg navigate_with_map)">
         <arg name="real_robot" value="$(arg real_robot)"/>
     </include>
 
@@ -19,7 +23,10 @@
     <rosparam file="$(find rbkairos_navigation)/config/local_costmap_params.yaml" command="load" />
     <param name="local_costmap/width" value="10.0"/>
     <param name="local_costmap/height" value="10.0"/>
-    <rosparam file="$(find rbkairos_navigation)/config/global_costmap_params_map.yaml" command="load" />
+
+    <rosparam file="$(find rbkairos_navigation)/config/global_costmap_params_map.yaml" command="load" if="$(arg navigate_with_map)" />
+    <rosparam file="$(find rbkairos_navigation)/config/global_costmap_params_nomap.yaml" command="load" unless="$(arg navigate_with_map)" />
+
     <rosparam file="$(find rbkairos_navigation)/config/teb_local_planner_omni_params.yaml" command="load" />
     <rosparam file="$(find rbkairos_navigation)/config/global_planner_params.yaml" command="load" />
 
@@ -27,7 +34,7 @@
     <param name="base_local_planner" value="teb_local_planner/TebLocalPlannerROS" />
     <param name="controller_frequency" value="5.0" />
     <param name="controller_patience" value="15.0" />
-
+    <remap from="/rbkairos/move_base_simple/goal" to="/move_base_simple/goal" />
   </node>
 
 </launch>
