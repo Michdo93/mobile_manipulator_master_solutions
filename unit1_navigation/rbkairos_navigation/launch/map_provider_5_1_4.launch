@@ -1,0 +1,13 @@
+<launch>
+    <arg name="real_robot" default="false"/>
+    <!-- Run the map server -->
+    <!-- If its Simulated robot-->
+    <arg name="map_file" default="$(find rbkairos_navigation)/maps/my_map.yaml" unless="$(arg real_robot)"/>
+    <!-- If its Real robot-->
+    <arg name="map_file" default="$(find rbkairos_navigation)/maps/env1_topfloor.yaml"  if="$(arg real_robot)"/>
+
+
+    <node name="map_server" pkg="map_server" type="map_server" args="$(arg map_file)">
+        <param name="frame_id" value="robot_map"/>
+    </node>
+</launch>
