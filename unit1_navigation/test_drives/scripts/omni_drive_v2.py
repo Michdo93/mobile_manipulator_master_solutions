@@ -10,8 +10,8 @@ class RBKairosMover(object):
     def __init__(self, real_robot=False):
 
         if not real_robot:
-            self._cmd_vel_topic_name = "/summit_xl_control/omni/cmd_vel"
-            self._odometry_topic_name = "/rbkairos/robotnik_base_control/odom"
+            self._cmd_vel_topic_name = "/robot/robotnik_base_control/cmd_vel"
+            self._odometry_topic_name = "/robot/robotnik_base_control/odom"
         else:
             self._cmd_vel_topic_name = "/robot/pad_teleop/cmd_vel"
             self._odometry_topic_name = "/rbkairos/robotnik_base_control/odom"
