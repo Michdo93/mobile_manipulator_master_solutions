@@ -1,0 +1,25 @@
+### This is the Spot Saving File ###
+theconstruct:
+    position:
+        x: -2.85984909962
+        y: 3.86579591383
+        z: 0.0
+
+    orienation:
+        x: 0.0
+        y: 0.0
+        z: 0.347633464862
+        w: 0.93763051044
+
+robotnik:
+    position:
+        x: -2.85984909962
+        y: 3.86579591383
+        z: 0.0
+
+    orienation:
+        x: 0.0
+        y: 0.0
+        z: 0.347633464862
+        w: 0.93763051044
+

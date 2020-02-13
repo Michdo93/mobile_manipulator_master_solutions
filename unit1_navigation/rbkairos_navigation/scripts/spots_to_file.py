@@ -40,10 +40,17 @@ class RBKairosPoseRetriever(object):
 
     def pose_service_callback(self, request):
         spot_name = request.label
-
+        tab_str = "    "
+        tab_str2 = "        "
         with open(self.spot_file_path, "a") as myfile:
             spot_pose = self.pose_now.pose.pose
-            myfile.write(spot_name+":\n"+str(spot_pose)+"\n\n")
+            spot_position = spot_pose.position
+            spot_orientation = spot_pose.orientation
+
+            str_spot_pos = tab_str+"position:\n"+tab_str2+"x: "+str(spot_position.x)+"\n"+tab_str2+"y: "+str(spot_position.y)+"\n"+tab_str2+"z: "+str(spot_position.z)+"\n\n"
+            str_spot_ori = tab_str+"orienation:\n"+tab_str2+"x: "+str(spot_orientation.x)+"\n"+tab_str2+"y: "+str(spot_orientation.y)+"\n"+tab_str2+"z: "+str(spot_orientation.z)+"\n"+tab_str2+"w: "+str(spot_orientation.w)+"\n\n"
+
+            myfile.write(spot_name+":\n"+str_spot_pos+str_spot_ori)
 
         response = RBKairosPoseResponse()
         response.navigation_successfull = True

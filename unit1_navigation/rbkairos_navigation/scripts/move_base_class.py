@@ -41,13 +41,14 @@ class SendCoordinates(object):
             goal.target_pose.header.frame_id='map'
 
             client.wait_for_server()
+            rospy.loginfo('Going to spot='+str(label))
             client.send_goal(goal, feedback_cb=self.callback)
             client.wait_for_result()
             result=client.get_state()
 
             #print result
             if result==3:
-                print('successfuly reached point')
+                print('successfuly reached point'+str(label))
                 self.shutdownhook()
 
 
