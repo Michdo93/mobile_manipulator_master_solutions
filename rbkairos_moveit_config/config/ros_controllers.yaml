@@ -27,7 +27,7 @@ joint_state_controller:
   type: joint_state_controller/JointStateController
   publish_rate: 50
 controller_list:
-  - name: arm_controller
+  - name: robot/arm_controller
     action_ns: follow_joint_trajectory
     default: True
     type: FollowJointTrajectory
@@ -38,9 +38,11 @@ controller_list:
       - robot_arm_wrist_1_joint
       - robot_arm_wrist_2_joint
       - robot_arm_wrist_3_joint
-  - name: gripper_controller
-    action_ns: follow_joint_trajectory
-    default: True
-    type: FollowJointTrajectory
+  - name: robot/gripper_controller
+    type: GripperCommand
+    action_ns: gripper_cmd
+    default: true
+    parallel: true
     joints:
-      robot_egh_gripper_finger_left_joint
+    - robot_egh_gripper_finger_left_joint
+    - robot_egh_gripper_finger_right_joint
