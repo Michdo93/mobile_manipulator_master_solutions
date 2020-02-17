@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<behavior name="Navigation Behaviour">
+
+	<executable package_path="rbkairos_flexbe_behaviors.navigation_behaviour_sm" class="NavigationBehaviourSM" />
+	<tagstring>navigation</tagstring>
+	<author>RDaneelOliaw</author>
+	<date>Mon Feb 17 2020</date>
+	<description>
+		Test for using ProxyActionClient
+	</description>
+
+
+	<!-- Contained Behaviors -->
+
+	<!-- Available Parameters -->
+	<params>
+
+		<param type="text" name="my_tag" default="" label="my_tag" hint="Sets the my_tag" />
+
+	</params>
+
+
+</behavior>
