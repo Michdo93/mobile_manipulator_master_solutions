@@ -60,7 +60,7 @@ class NavGoalState(EventState):
         # Check if there is any feedback
         if self._client.has_feedback(self._topic):
             feedback = self._client.get_feedback(self._topic)
-            Logger.loginfo("Current heading is: %s" % feedback.heading)
+            Logger.loginfo("Current Position is: %s" % str(feedback.base_position.pose.position))
 
         # If the action has not yet finished, no outcome will be returned and the state stays active.
 
@@ -84,7 +84,7 @@ class NavGoalState(EventState):
         goal_tmp.orientation.w=rosparam.get_param(self.tag+'/orientation/w')
 
         goal.target_pose.pose=goal_tmp
-        goal.target_pose.header.frame_id='robot_map'
+        goal.target_pose.header.frame_id='map'
 
         # Send the goal.
         self._error = False # make sure to reset the error state since a previous state execution might have failed
