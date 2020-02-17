@@ -11,7 +11,7 @@ move_group = MoveGroupInterface("arm", "robot_base_link")
 joints = ["robot_arm_elbow_joint", "robot_arm_shoulder_lift_joint", "robot_arm_shoulder_pan_joint",
                   "robot_arm_wrist_1_joint", "robot_arm_wrist_2_joint", "robot_arm_wrist_3_joint"]
 
-pose = [-2.10, -0.45, 0.0, -1.0, 2.3, 1.3]
+pose = [2.32, -2.89, -2.32, -2.01, -1.51, 1.54]
 
 while not rospy.is_shutdown():
 
