@@ -48,7 +48,7 @@ class RBKairosPoseRetriever(object):
             spot_orientation = spot_pose.orientation
 
             str_spot_pos = tab_str+"position:\n"+tab_str2+"x: "+str(spot_position.x)+"\n"+tab_str2+"y: "+str(spot_position.y)+"\n"+tab_str2+"z: "+str(spot_position.z)+"\n\n"
-            str_spot_ori = tab_str+"orienation:\n"+tab_str2+"x: "+str(spot_orientation.x)+"\n"+tab_str2+"y: "+str(spot_orientation.y)+"\n"+tab_str2+"z: "+str(spot_orientation.z)+"\n"+tab_str2+"w: "+str(spot_orientation.w)+"\n\n"
+            str_spot_ori = tab_str+"orientation:\n"+tab_str2+"x: "+str(spot_orientation.x)+"\n"+tab_str2+"y: "+str(spot_orientation.y)+"\n"+tab_str2+"z: "+str(spot_orientation.z)+"\n"+tab_str2+"w: "+str(spot_orientation.w)+"\n\n"
 
             myfile.write(spot_name+":\n"+str_spot_pos+str_spot_ori)
 
