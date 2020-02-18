@@ -4,6 +4,7 @@ import copy
 import actionlib
 import rospy
 import time
+import copy
 
 from math import sin, cos
 from moveit_python import (MoveGroupInterface,
@@ -231,7 +232,8 @@ class GraspingClient(object):
                 return
 
 
-if __name__ == "__main__":
+
+def pick_and_place_one_cube():
     # Create a node
     rospy.init_node("demo")
 
@@ -303,3 +305,108 @@ if __name__ == "__main__":
         #grasping_client.intermediate_stow()
         #grasping_client.stow()
         rospy.loginfo("Finished")
+
+
+def pick_and_stack_two_cubes():
+    # Create a node
+    rospy.init_node("pick_and_stack_two_cubes_node")
+
+    cube_size = 0.04
+
+    # Make sure sim time is working
+    while not rospy.Time.now():
+        pass
+
+    # Setup clients
+    time.sleep(10)
+    grasping_client = GraspingClient()
+    time.sleep(10)
+
+    # Move Robot arm to the percetion pose
+    grasping_client.stow()
+
+    # Get Position of two blocks to stack and
+    # Get block to pick
+    two_cubes_detected = False
+    perception_fail_ct = 0
+    while not rospy.is_shutdown() and not two_cubes_detected:
+        rospy.loginfo("Picking object...")
+        grasping_client.updateScene()
+        print "Going to Enter getGraspableObject..."
+        cube_list, grasps_list = grasping_client.getGraspableObjectV2()
+        print "Exited getGraspableObject..."
+        if len(cube_list) >= 2:
+            two_cubes_detected = True
+        else:
+            # We have to retry to get graspable objects again
+            rospy.logwarn("Perception failed Times="+str(perception_fail_ct))
+            perception_fail_ct += 1
+
+        if perception_fail_ct > 15:
+            break
+
+    if two_cubes_detected:
+        # Two or more cubes were found, lets try to grasp them
+        # Pick the block
+
+
+
+        pose_first_cube = None
+        cube_number = 1
+        for cube in cube_list:
+            rospy.loginfo("Starting Pick and place of Cube number ==>"+str(cube_number))
+            cube_picked = False
+            grasping_fail_ct = 0
+
+            while not rospy.is_shutdown() and not cube_picked:
+                print "Call pick function..."
+                if grasping_client.pick(cube, grasps):
+                    print "Past pick function"
+                    cube_picked = True
+                else:
+                    grasping_fail_ct += 1
+                    rospy.logwarn("Grasping failed Times="+str(grasping_fail_ct))
+                    grasping_client.stow()
+
+                if grasping_fail_ct > 15:
+                    break
+
+            if cube_picked:
+                cube_placed = False
+                placing_fail_ct = 0
+
+                # Place the block
+                while not rospy.is_shutdown() and not cube_placed:
+                    # We check if we have previously placed a cube
+                    if pose_first_cube:
+                        rospy.loginfo("First cube placed, so this cube will be stacked")
+                        pose = copy.deepcopy(pose_first_cube)
+                        # We stack it using the height of the cube plus the normal security offset
+                        pose.pose.position.z += cube_size + 0.02
+                    else:
+                        pose = PoseStamped()
+                        pose.pose = cube.primitive_poses[0]
+                        pose.pose.position.y += -0.2
+                        pose.pose.position.z += 0.02
+                        pose.header.frame_id = cube.header.frame_id
+
+                    rospy.loginfo("Placing object...")
+
+                    if grasping_client.place(cube, pose):
+                        cube_placed = True
+
+
+                    else:
+                        placing_fail_ct += 1
+                        rospy.logwarn("Placing failed Times="+str(placing_fail_ct))
+                        grasping_client.stow()
+                    if placing_fail_ct > 15:
+                        break
+            else:
+                rospy.logerr("I dont have any cube picked...")
+
+            rospy.loginfo("FNISHED Pick and place of Cube number ==>"+str(cube_number))
+            cube_number += 1
+
+if __name__ == "__main__":
+    pick_and_stack_two_cubes()
