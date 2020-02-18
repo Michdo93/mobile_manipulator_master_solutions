@@ -1,0 +1,18 @@
+<launch>
+
+  <!-- Start MoveIt -->
+  <include file="$(find rbkairos_moveit_config)/launch/rbkairos_planning_execution.launch" >
+  </include>
+
+  <!-- Start Perception -->
+  <node name="basic_grasping_perception" pkg="simple_grasping" type="basic_grasping_perception" >
+    <rosparam command="load" file="$(find unit2_manipulation)/config/simple_grasping.yaml" />
+  </node>
+
+  <!-- Drive to the table, pick stuff up -->
+  <node name="pick_place" pkg="simple_grasping" type="pick_and_place.py" output="screen" />
+
+  <!-- Start the rviz grasping file -->
+  <node type="rviz" name="rviz" pkg="rviz" args="-d $(find unit2_manipulation)/rviz/grasping.rviz"/>
+
+</launch>
