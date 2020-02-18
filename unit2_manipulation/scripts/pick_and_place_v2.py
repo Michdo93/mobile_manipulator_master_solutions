@@ -127,7 +127,38 @@ class GraspingClient(object):
                 continue
             print obj.object.primitive_poses[0], obj.object.primitives[0]
             return obj.object, obj.grasps
-        # nothing detected
+        # nothing detectedsurface
+        return None, None
+
+    def getGraspableObjectV2(self):
+        """
+        It now returns an array of objects that pass the filter
+        """
+        print "Entered getGraspableObject"
+        graspable = None
+        for obj in self.objects:
+            print "Entered for loop"
+            # need grasps
+            if len(obj.grasps) < 1:
+                print "less than 1 grasp"
+                continue
+            # check size
+            if obj.object.primitives[0].dimensions[0] < 0.03 or \
+               obj.object.primitives[0].dimensions[0] > 0.25 or \
+               obj.object.primitives[0].dimensions[0] < 0.03 or \
+               obj.object.primitives[0].dimensions[0] > 0.25 or \
+               obj.object.primitives[0].dimensions[0] < 0.03 or \
+               obj.object.primitives[0].dimensions[0] > 0.25:
+                print "Incorrect dimensions"
+                continue
+            # has to be on table
+            #if obj.object.primitive_poses[0].position.z < 0.5:
+            if obj.object.primitive_poses[0].position.z < 0.3:
+                print "Not high enough"
+                continue
+            print obj.object.primitive_poses[0], obj.object.primitives[0]
+            return obj.object, obj.grasps
+        # nothing detectedsurface
         return None, None
 
     def getSupportSurface(self, name):
@@ -174,7 +205,7 @@ class GraspingClient(object):
     def tuck(self):
         joints = ["rbkairos_ur10_elbow_joint", "rbkairos_ur10_shoulder_lift_joint", "rbkairos_ur10_shoulder_pan_joint",
                   "rbkairos_ur10_wrist_1_joint", "rbkairos_ur10_wrist_2_joint", "rbkairos_ur10_wrist_3_joint"]
-        pose = [1.40, -1.78, -0.03, 0.78, 1.56, -0.015]
+        pose = [2.58, -2.95, -2.26, 0.38, 1.51, -1.57]
         while not rospy.is_shutdown():
             result = self.move_group.moveToJointPosition(joints, pose, 0.02)
             if result.error_code.val == MoveItErrorCodes.SUCCESS:
