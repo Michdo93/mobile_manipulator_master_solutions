@@ -10,7 +10,7 @@
   </node>
 
   <!-- Drive to the table, pick stuff up -->
-  <node name="pick_place" pkg="simple_grasping" type="pick_and_place_v2.py" output="screen" />
+  <!--<node name="pick_place" pkg="unit2_manipulation" type="pick_and_place_v2.py" output="screen" />-->
 
   <!-- Start the rviz grasping file -->
   <node type="rviz" name="rviz" pkg="rviz" args="-d $(find unit2_manipulation)/rviz/grasping.rviz"/>

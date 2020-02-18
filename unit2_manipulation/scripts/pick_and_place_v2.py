@@ -136,6 +136,8 @@ class GraspingClient(object):
         It now returns an array of objects that pass the filter
         """
         print "Entered getGraspableObject"
+        object_list = []
+        grasps_list = []
         graspable = None
         for obj in self.objects:
             print "Entered for loop"
@@ -158,9 +160,13 @@ class GraspingClient(object):
                 print "Not high enough"
                 continue
             print obj.object.primitive_poses[0], obj.object.primitives[0]
-            return obj.object, obj.grasps
+            object_list.append(obj.object)
+            grasps_list.append(obj.grasps)
         # nothing detectedsurface
-        return None, None
+        rospy.loginfo("Detected ["+str(len(object_list))+"] Objects")
+        rospy.loginfo("Detected ["+str(len(grasps_list))+"] Grasps")
+
+        return object_list, grasps_list
 
     def getSupportSurface(self, name):
         for surface in self.support_surfaces:
@@ -352,8 +358,9 @@ def pick_and_stack_two_cubes():
 
 
         pose_first_cube = None
-        cube_number = 1
+        cube_number = 0
         for cube in cube_list:
+            grasps = grasps_list[cube_number]
             rospy.loginfo("Starting Pick and place of Cube number ==>"+str(cube_number))
             cube_picked = False
             grasping_fail_ct = 0
