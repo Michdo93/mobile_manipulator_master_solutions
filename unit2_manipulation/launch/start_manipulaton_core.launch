@@ -1,5 +1,7 @@
 <launch>
 
+    <arg name="launch_rviz" default="true"/>
+
   <!-- Start MoveIt -->
   <include file="$(find rbkairos_moveit_config)/launch/rbkairos_planning_execution.launch" >
   </include>
@@ -10,6 +12,6 @@
   </node>
 
   <!-- Start the rviz grasping file -->
-  <node type="rviz" name="rviz" pkg="rviz" args="-d $(find unit2_manipulation)/rviz/grasping.rviz"/>
+  <node type="rviz" name="rviz" pkg="rviz" args="-d $(find unit2_manipulation)/rviz/grasping.rviz" if="$(arg launch_rviz)"/>
 
 </launch>

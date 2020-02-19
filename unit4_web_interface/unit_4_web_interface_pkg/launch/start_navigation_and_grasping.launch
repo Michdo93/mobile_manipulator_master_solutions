@@ -1,0 +1,24 @@
+<launch>
+
+    <arg name="launch_complete_rviz" default="true"/>
+
+    <!-- Start Complete Navigation Core -->
+    <include file="$(find rbkairos_navigation)/launch/complete_main_navigation.launch" >
+        <arg name="spots_file_name" value="spots"/>
+        <arg name="navigate_with_map" value="true"/>
+        <arg name="launch_rviz" default="false"/>
+    </include>
+
+    <!-- Start Complete Grasping Core -->
+    <include file="$(find unit2_manipulation)/launch/start_manipulaton_core.launch" >
+        <arg name="launch_rviz" default="false"/>
+    </include>
+
+    <!-- Spawn Needed objects -->
+  <include file="$(find unit2_manipulation)/launch/spawn_pick_and_stack_objects_table_pose.launch"/>
+
+    <!-- Start the complete RVIZ -->
+    <node type="rviz" name="rviz" pkg="rviz" args="-d $(find unit_4_web_interface_pkg)/rviz/navigation_grasping.rviz" if="$(arg launch_complete_rviz)"/>
+
+
+</launch>

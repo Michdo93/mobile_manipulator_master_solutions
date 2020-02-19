@@ -2,6 +2,8 @@
     <arg name="spots_file_name" default="spots"/>
     <!--- Set navigation with or without map -->
     <arg name="navigate_with_map" default="true"/>
+    <arg name="launch_rviz" default="true"/>
+
 
     <!-- We load the Spots paramatere locations-->
     <rosparam file="$(find rbkairos_navigation)/spots/$(arg spots_file_name).yaml" command="load" />
@@ -12,7 +14,10 @@
     </include>
 
     <!-- We start the navigation rviz config-->
-    <node type="rviz" name="rviz" pkg="rviz" args="-d $(find rbkairos_navigation)/rviz/navigation.rviz" if="$(arg navigate_with_map)" />
-    <node type="rviz" name="rviz" pkg="rviz" args="-d $(find rbkairos_navigation)/rviz/navigation_nomap.rviz" unless="$(arg navigate_with_map)" />
+    <group if="$(arg launch_rviz)">
+        <node type="rviz" name="rviz" pkg="rviz" args="-d $(find rbkairos_navigation)/rviz/navigation.rviz" if="$(arg navigate_with_map)" />
+        <node type="rviz" name="rviz" pkg="rviz" args="-d $(find rbkairos_navigation)/rviz/navigation_nomap.rviz" unless="$(arg navigate_with_map)" />
+    </group>
+
 
 </launch>
