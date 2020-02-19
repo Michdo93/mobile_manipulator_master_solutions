@@ -354,7 +354,7 @@ def pick_and_stack_two_cubes():
     if two_cubes_detected:
         # Two or more cubes were found, lets try to grasp them
         # Pick the block
-
+        rospy.loginfo("Two cubes detected, lets start STACKING!")
 
 
         pose_first_cube = None
@@ -366,9 +366,9 @@ def pick_and_stack_two_cubes():
             grasping_fail_ct = 0
 
             while not rospy.is_shutdown() and not cube_picked:
-                print "Call pick function..."
+                rospy.loginfo("Call pick function...")
                 if grasping_client.pick(cube, grasps):
-                    print "Past pick function"
+                    rospy.loginfo("Past pick function")
                     cube_picked = True
                 else:
                     grasping_fail_ct += 1
@@ -393,9 +393,10 @@ def pick_and_stack_two_cubes():
                     else:
                         pose = PoseStamped()
                         pose.pose = cube.primitive_poses[0]
-                        pose.pose.position.y += -0.2
                         pose.pose.position.z += 0.02
                         pose.header.frame_id = cube.header.frame_id
+                        rospy.logwarn("Saving Pose of first cube for second cube stacking...")
+                        pose_first_cube = copy.deepcopy(pose)
 
                     rospy.loginfo("Placing object...")
 
