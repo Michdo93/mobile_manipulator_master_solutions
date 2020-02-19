@@ -30,7 +30,16 @@ let vueApp = new Vue({
         position: { x: 0, y: 0, z: 0, },
         battery: 10,
         bateryBarStyle: "width:10%",
-        batteryLow: false
+        batteryLow: false,
+        mapViewer: null,
+        mapGridClient: null,
+        interval: null,
+        // Custom map indicators
+        robotMarkers: [],
+        topics: [],
+        zoom_factor: 10,
+        map_x_axis_displacement: 0,
+        map_y_axis_displacement: 0,
     },
     methods: {
         connect: function() {
@@ -72,6 +81,47 @@ let vueApp = new Vue({
                 })
                 this.setCamera()
                 this.setCamera2()
+
+                this.mapViewer = new ROS2D.Viewer({
+                    divID: 'map',
+                    width: 800,
+                    height: 550
+                })
+
+                // Setup the map client.
+                this.mapGridClient = new ROS2D.OccupancyGridClient({
+                    ros: this.ros,
+                    rootObject: this.mapViewer.scene,
+                    continuous: true,
+                })
+                // Scale the canvas to fit to the map
+
+                this.mapGridClient.on('change', () => {
+                    this.update_zoom_map()
+                })
+
+                // Custom Map indicator
+                // Setup the map client.
+                var robotMarker = new ROS2D.NavigationArrow({
+                    size: 0.25,
+                    strokeSize: 0.05,
+                    pulse: true,
+                    fillColor: createjs.Graphics.getRGB(255, 0, 0, 1.0)
+                });
+
+                this.robotMarkers.push(robotMarker)
+                var poseTopic = new ROSLIB.Topic({
+                    ros: this.ros,
+                    name: '/amcl_pose',
+                    messageType: 'geometry_msgs/PoseWithCovarianceStamped'
+                });
+                this.topics.push(poseTopic)
+                this.createFunc('subscribe', poseTopic, robotMarker)
+                // We add al the robot indicators
+                for (let i = 0; i < this.robotMarkers.length; i++) {
+                    this.mapGridClient.rootObject.addChild(this.robotMarkers[i])
+                }
+                this.updateMapInterval = setInterval(this.update_zoom_map, 100)
             })
             this.ros.on('error', (error) => {
                 console.log('Something went wrong when trying to connect')
@@ -81,7 +131,10 @@ let vueApp = new Vue({
                 this.connected = false
                 console.log('Connection to ROSBridge was closed!')
                 clearInterval(this.pubInterval)
+                clearInterval(this.updateMapInterval)
                 document.getElementById('divCamera').innerHTML = ''
+                document.getElementById('divCamera2').innerHTML = ''
+                document.getElementById('map').innerHTML = ''
             })
         },
         publish: function() {
@@ -179,9 +232,55 @@ let vueApp = new Vue({
                 ssl: true,
             })
         },
+
+        update_zoom_map: function() {
+            try {
+                // we recreate the map canvas based on the zoom
+                let dim_width = this.mapGridClient.currentGrid.width
+                let dim_height = this.mapGridClient.currentGrid.height
+                let grid_position_x = this.mapGridClient.currentGrid.pose.position.x
+                let grid_position_y = this.mapGridClient.currentGrid.pose.position.y
+
+                this.mapViewer.scaleToDimensions(dim_width / this.zoom_factor, dim_height / this.zoom_factor);
+                this.mapViewer.shift((grid_position_x / this.zoom_factor) + this.map_x_axis_displacement, (grid_position_y / this.zoom_factor) - this.map_y_axis_displacement)
+
+            }
+            catch (err) {
+                console.log("Map data not ready yet...")
+            }
+
+        },
+
+        createFunc(handlerToCall, discriminator, robotMarker) {
+            return discriminator.subscribe((pose) => {
+                robotMarker.x = pose.pose.pose.position.x
+                robotMarker.y = -pose.pose.pose.position.y
+
+                var quaZ = pose.pose.pose.orientation.z
+                var degreeZ = 0
+                if (quaZ >= 0) {
+                    degreeZ = quaZ / 1 * 180
+                } else {
+                    degreeZ = (-quaZ) / 1 * 180 + 180
+                };
+                //robotMarker.rotation = -degreeZ + 35
+                robotMarker.rotation = -degreeZ
+
+                this.map_x_axis_displacement = robotMarker.x
+                this.map_y_axis_displacement = robotMarker.y
+            })
+        },
+
     },
+
     mounted() {
         // page is ready
         window.addEventListener('mouseup', this.stopDrag)
+        // map
+        this.intervalMap = setInterval(() => {
+            if (this.ros != null && this.ros.isConnected) {
+                this.ros.getNodes((data) => { }, (error) => { })
+            }
+        }, 10000)
     },
 })

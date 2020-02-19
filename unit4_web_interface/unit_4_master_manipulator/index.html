@@ -44,8 +44,15 @@
 
 	</script>
 
-
+	</script>
 	<script type="text/javascript" src="mjpegcanvas.min.js">
+
+	</script>
+
+	<script type="text/javascript" src="https://static.robotwebtools.org/EaselJS/current/easeljs.min.js">
+
+	</script>
+	<script type="text/javascript" src="https://static.robotwebtools.org/ros2djs/current/ros2d.min.js">
 
 	</script>
 
@@ -132,6 +139,16 @@
                 <div class="col-md-6 col-sm-6 text-center">
                     <h2 class="text-center">RB-KAIROS ARM CAMERA</h2>
                     <div id="divCamera2"></div>
+                </div>
+            </div>
+            <!-- MAP -->
+            <div class="row">
+                <div class="col-md-12 text-center my-2">
+                    <h2 class="text-center">MAP</h2>
+                    <h5>Parameter: ZOOM Factor</h5>
+                    <input type="range" min="0" max="20" step="1" v-model.number="zoom_factor"/>
+                    <p>{{ zoom_factor }}</p>
+                    <div id="map"></div>
                 </div>
             </div>
         </div>
