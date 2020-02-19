@@ -1,0 +1,38 @@
+<launch>
+
+    <!-- Spawn Objects -->
+    <include file="$(find unit2_manipulation)/launch/spawn_object.launch" >
+        <arg name="x" default="0.8"/>
+        <arg name="y" default="0.0"/>
+        <arg name="z" default="0.6"/>
+        <arg name="roll" default="0"/>
+        <arg name="pitch" default="0"/>
+        <arg name="yaw" default="0"/>
+        <arg name="urdf_robot_file" default="$(find unit2_manipulation)/urdf/support_box.urdf"/>
+        <arg name="robot_name" default="support_box"/>
+    </include>
+
+    <include file="$(find unit2_manipulation)/launch/spawn_object.launch" >
+        <arg name="x" default="0.7"/>
+        <arg name="y" default="0.0"/>
+        <arg name="z" default="1.2"/>
+        <arg name="roll" default="0"/>
+        <arg name="pitch" default="0"/>
+        <arg name="yaw" default="0"/>
+        <arg name="urdf_robot_file" default="$(find unit2_manipulation)/urdf/grasp_box.urdf"/>
+        <arg name="robot_name" default="grasp_box"/>
+    </include>
+
+    <include file="$(find unit2_manipulation)/launch/spawn_object.launch" >
+        <arg name="x" default="0.7"/>
+        <arg name="y" default="-0.1"/>
+        <arg name="z" default="1.2"/>
+        <arg name="roll" default="0"/>
+        <arg name="pitch" default="0"/>
+        <arg name="yaw" default="0"/>
+        <arg name="urdf_robot_file" default="$(find unit2_manipulation)/urdf/grasp_box_blue.urdf"/>
+        <arg name="robot_name" default="grasp_box_blue"/>
+    </include>
+
+
+</launch>
