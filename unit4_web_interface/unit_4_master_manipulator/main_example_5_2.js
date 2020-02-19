@@ -86,7 +86,7 @@ let vueApp = new Vue({
         publish: function() {
             let topic = new ROSLIB.Topic({
                 ros: this.ros,
-                name: '/summit_xl_control/omni/cmd_vel',
+                name: '/robot/cmd_vel',
                 messageType: 'geometry_msgs/Twist'
             })
             let message = new ROSLIB.Message({
@@ -101,7 +101,7 @@ let vueApp = new Vue({
         sendCommand: function() {
             let topic = new ROSLIB.Topic({
                 ros: this.ros,
-                name: '/summit_xl_control/omni/cmd_vel',
+                name: '/robot/cmd_vel',
                 messageType: 'geometry_msgs/Twist'
             })
             let message = new ROSLIB.Message({
