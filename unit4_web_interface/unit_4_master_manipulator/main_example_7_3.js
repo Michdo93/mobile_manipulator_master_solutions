@@ -198,7 +198,7 @@ let vueApp = new Vue({
                 host: host,
                 width: 320,
                 height: 240,
-                topic: '/robot/arm_rgbd_camera/rgb/image_raw',
+                topic: '/robot/wrist_rgbd/rgb/image_raw',
                 ssl: true,
             })
         },
