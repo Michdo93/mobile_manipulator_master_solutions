@@ -6,7 +6,7 @@ from std_msgs.msg import Int32
 class batteryPublisher(object):
 
     def __init__(self,time_battery = 5.0):
-        self._battery_pub = rospy.Publisher('/rbkairos/battery_level', Int32, queue_size=10)
+        self._battery_pub = rospy.Publisher('/robot/battery_level', Int32, queue_size=10)
         self._battery_value = Int32()
         self._max_percentage = 100
         hz = self._max_percentage / time_battery
