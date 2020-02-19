@@ -48,7 +48,7 @@ let vueApp = new Vue({
                 // define the subscriber to odometry
                 let topic = new ROSLIB.Topic({
                     ros: this.ros,
-                    name: '/rbkairos/robotnik_base_control/odom',
+                    name: '/robot/robotnik_base_control/odom',
                     messageType: 'nav_msgs/Odometry'
                 })
                 topic.subscribe((message) => {
@@ -57,7 +57,7 @@ let vueApp = new Vue({
                 })
                 let topic_battery = new ROSLIB.Topic({
                     ros: this.ros,
-                    name: '/rbkairos/battery_level',
+                    name: '/robot/battery_level',
                     messageType: 'std_msgs/Int32'
                 })
                 topic_battery.subscribe((message) => {
@@ -160,7 +160,7 @@ let vueApp = new Vue({
                 host: host,
                 width: 320,
                 height: 240,
-                topic: '/rbkairos/front_rgbd_camera/rgb/image_raw',
+                topic: '/robot/front_rgbd_camera/rgb/image_raw',
                 ssl: true,
             })
         },
@@ -175,7 +175,7 @@ let vueApp = new Vue({
                 host: host,
                 width: 320,
                 height: 240,
-                topic: '/rbkairos/arm_rgbd_camera/rgb/image_raw',
+                topic: '/robot/arm_rgbd_camera/rgb/image_raw',
                 ssl: true,
             })
         },

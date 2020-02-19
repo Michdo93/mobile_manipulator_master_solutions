@@ -45,7 +45,7 @@ let vueApp = new Vue({
                 // define the subscriber to odometry
                 let topic = new ROSLIB.Topic({
                     ros: this.ros,
-                    name: '/rbkairos/robotnik_base_control/odom',
+                    name: '/robot/robotnik_base_control/odom',
                     messageType: 'nav_msgs/Odometry'
                 })
                 topic.subscribe((message) => {
