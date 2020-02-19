@@ -1,7 +1,7 @@
 <html>
 
 <head>
-	<title>RB KAIROS Robotnik Web Dashboard</title>
+	<title>My first web page for ROS!</title>
 	<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T"
 	 crossorigin="anonymous">
 	<script src="https://cdn.jsdelivr.net/npm/vue/dist/vue.js">
@@ -44,15 +44,8 @@
 
 	</script>
 
-	</script>
+
 	<script type="text/javascript" src="mjpegcanvas.min.js">
-
-	</script>
-
-	<script type="text/javascript" src="https://static.robotwebtools.org/EaselJS/current/easeljs.min.js">
-
-	</script>
-	<script type="text/javascript" src="https://static.robotwebtools.org/ros2djs/current/ros2d.min.js">
 
 	</script>
 
@@ -63,8 +56,8 @@
 	<header class="header">
 		<div class="container">
 			<div class="jumbotron text-center">
-				<h1>RB-KAIROS Control Center</h1>
-				<p>Monitor the robot remotelly.</p>
+				<h1>Hello from Robot Ignite Academy!</h1>
+				<p>Let's connect our website to a ROS robot!</p>
 			</div>
 		</div>
 	</header>
@@ -132,49 +125,10 @@
                 </div>
             </div>
             <div class="row">
-                <div class="col-md-6 col-sm-6 text-center">
-                    <h2 class="text-center">RB-KAIROS BASE CAMERA</h2>
+                <div class="col-md-12 col-sm-6 text-center">
+                    <h2 class="text-center">RB-KAIROS CAMERA</h2>
                     <div id="divCamera"></div>
                 </div>
-                <div class="col-md-6 col-sm-6 text-center">
-                    <h2 class="text-center">RB-KAIROS ARM CAMERA</h2>
-                    <div id="divCamera2"></div>
-                </div>
-            </div>
-            <!-- MAP -->
-            <div class="row">
-                <div class="col-md-10 text-center my-2">
-                    <h2 class="text-center">MAP</h2>
-                    <h5>Parameter: ZOOM Factor</h5>
-                    <input type="range" min="0" max="20" step="1" v-model.number="zoom_factor"/>
-                    <p>{{ zoom_factor }}</p>
-                    <div id="map"></div>
-                </div>
-                <div class="col-md-2 col-sm-6" style="overflow:auto;">
-                    <div class="col-md-12 text-center" v-show="connected">
-                        <h2 class="text-center bg-success" v-show="connected">ACTIONS ONLINE</h2>
-                        <div>
-                            <label>Goal</label>
-                            <input type="number" v-model.number="action.goal.total" />
-                            <button :disabled="!connected || action.status.status == 1" @click="sendGoal">Start</button>
-                            <button :disabled="!connected || ![1].includes(action.status.status)" @click="cancelGoal">Cancel</button>
-                        </div>
-                        <div>
-                            <label>Feedback</label>
-                            <input type="number" disabled readonly="readonly" v-model="action.feedback.progress" />
-                        </div>
-                        <div>
-                            <label>Result</label>
-                            <input type="number" disabled readonly="readonly" v-model="action.result.result" />
-                        </div>
-                        <div>
-                            <label>Status</label>
-                            <p>{{ action.status.text }}</p>
-                        </div>
-                    </div>
-                    <h2 class="text-center bg-danger" v-show="!connected">ACTIONS OFFLINE</h2>
-                </div>
-            </div>
             </div>
         </div>
     </main>
