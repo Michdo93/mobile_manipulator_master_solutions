@@ -9,7 +9,7 @@ from tf.transformations import euler_from_quaternion, quaternion_from_euler
 class amclPublisher(object):
 
     def __init__(self, circle_magnitude = 5.0):
-        self._amcl_pub = rospy.Publisher('/amcl_pose', PoseWithCovarianceStamped, queue_size=1)
+        self._amcl_pub = rospy.Publisher('/robot/amcl_pose', PoseWithCovarianceStamped, queue_size=1)
         self._amcl_value = PoseWithCovarianceStamped()
         hz = 5.0
         rospy.loginfo("Hz="+str(hz))
