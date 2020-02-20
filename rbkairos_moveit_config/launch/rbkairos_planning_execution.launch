@@ -14,7 +14,7 @@
   </include>
 
   <include file="$(find rbkairos_moveit_config)/launch/moveit_rviz.launch">
-    <arg name="config" value="true"/>
+    <arg name="config" value="false"/>
   </include>
 
 </launch>

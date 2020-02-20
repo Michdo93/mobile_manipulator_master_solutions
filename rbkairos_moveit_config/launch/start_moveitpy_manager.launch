@@ -1,5 +1,0 @@
-<?xml version="1.0"?>
-<launch>
-    <node name="start_moveitpy_manager_node" pkg="rbkairos_moveit_config" type="moveitpy_manager.py" output="screen">
-    </node>
-</launch>

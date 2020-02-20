@@ -30,9 +30,10 @@ class MoveArmState(EventState):
         self._joint6 = joint6
 
         # Store state parameter for later use.
-        self.joints = ["rbkairos_ur10_elbow_joint", "rbkairos_ur10_shoulder_lift_joint", "rbkairos_ur10_shoulder_pan_joint", "rbkairos_ur10_wrist_1_joint", "rbkairos_ur10_wrist_2_joint", "rbkairos_ur10_wrist_3_joint"]
+        self.joints = ["robot_arm_elbow_joint", "robot_arm_shoulder_lift_joint", "robot_arm_shoulder_pan_joint",
+                  "robot_arm_wrist_1_joint", "robot_arm_wrist_2_joint", "robot_arm_wrist_3_joint"]
         self.pose = [2.82, -3.07, 0.0, -2.83, 0.0, 0.0]
-        self.move_group = MoveGroupInterface("arm_controller", "rbkairos_base_footprint")
+        self.move_group = MoveGroupInterface("arm", "rbkairos_base_footprint")
 
     def execute(self, userdata):
         while not rospy.is_shutdown():

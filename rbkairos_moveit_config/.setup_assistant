@@ -1,11 +1,11 @@
 moveit_setup_assistant_config:
   URDF:
-    package: ""
-    relative_path: /home/user/catkin_ws/src/rbkairos_ur5_egh.urdf.xacro
+    package: rbkairos_description_new
+    relative_path: robots/versions/rbkairos_ur5_egh.urdf.xacro
     xacro_args: --inorder prefix:=robot_
   SRDF:
     relative_path: config/rbkairos.srdf
   CONFIG:
-    author_name: RDaneelOlivaw
-    author_email: duckfrost@theocnstructsim.com
-    generated_timestamp: 1581679214
+    author_name: Ricardo Tellez
+    author_email: rtellez@theconstructsim.com
+    generated_timestamp: 1582221619

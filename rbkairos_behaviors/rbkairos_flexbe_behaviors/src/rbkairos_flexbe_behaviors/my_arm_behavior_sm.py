@@ -8,7 +8,7 @@
 ###########################################################
 
 from flexbe_core import Behavior, Autonomy, OperatableStateMachine, ConcurrencyContainer, PriorityContainer, Logger
-from rbkairos_flexbe_states.drive_forward import GoFowardState
+from rbkairos_flexbe_states.control_robot_arm import MoveArmState
 # Additional imports can be added inside the following tags
 # [MANUAL_IMPORT]
 
@@ -16,24 +16,26 @@ from rbkairos_flexbe_states.drive_forward import GoFowardState
 
 
 '''
-Created on Mon Feb 17 2020
-@author: RDaneelOlivaw
+Created on Thu Feb 20 2020
+@author: Rick
 '''
-class DriveForwardsBehaviourSM(Behavior):
+class my_arm_behaviorSM(Behavior):
 	'''
-	Thsi will drive the robot forwards until certain distance
+	blab bla bla
 	'''
 
 
 	def __init__(self):
-		super(DriveForwardsBehaviourSM, self).__init__()
-		self.name = 'Drive Forwards Behaviour'
+		super(my_arm_behaviorSM, self).__init__()
+		self.name = 'my_arm_behavior'
 
 		# parameters of this behavior
-		self.add_parameter('my_speed', 0.4)
-		self.add_parameter('my_travel_distance', 0)
-		self.add_parameter('my_obstacle_distance', 0)
-		self.add_parameter('my_real_robot', False)
+		self.add_parameter('_joint1', 0)
+		self.add_parameter('_joint2', 0)
+		self.add_parameter('_joint3', 0)
+		self.add_parameter('_joint4', 0)
+		self.add_parameter('_joint5', 0)
+		self.add_parameter('_joint6', 0)
 
 		# references to used behaviors
 
@@ -58,8 +60,8 @@ class DriveForwardsBehaviourSM(Behavior):
 
 		with _state_machine:
 			# x:30 y:40
-			OperatableStateMachine.add('Drive Fowards State',
-										GoFowardState(speed=self.my_speed, travel_dist=self.my_travel_distance, obstacle_dist=self.my_obstacle_distance, real_robot=self.my_real_robot),
+			OperatableStateMachine.add('moving the arm',
+										MoveArmState(joint1=self._joint1, joint2=self._joint2, joint3=self._joint3, joint4=self._joint4, joint5=self._joint5, joint6=self._joint6),
 										transitions={'failed': 'failed', 'done': 'finished'},
 										autonomy={'failed': Autonomy.Off, 'done': Autonomy.Off})
 

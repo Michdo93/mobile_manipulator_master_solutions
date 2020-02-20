@@ -18,23 +18,16 @@ class GoFowardState(EventState):
 	<= done 				Example for a failure outcome.
 
 	'''
-    def __init__(self, speed, travel_dist, obstacle_dist, real_robot):
+    def __init__(self, speed, travel_dist, obstacle_dist):
         super(GoFowardState, self).__init__(outcomes=['failed', 'done'])
         self._start_time = None
         self.data = None
         self._speed = speed
         self._travel_dist = travel_dist
         self._obstacle_dist = obstacle_dist
-        self._real_robot = real_robot
 
-        if self._real_robot:
-            Logger.loginfo("Real Robot Selected...")
-            self.vel_topic = "/robot/pad_teleop/cmd_vel"
-            self.scan_topic = "/robot/front_laser/scan"
-        else:
-            Logger.loginfo("Simulation Robot Selected...")
-            self.vel_topic = '/robot/robotnik_base_control/cmd_vel'
-            self.scan_topic = '/robot/front_laser/scan'
+        self.vel_topic = '/robot/robotnik_base_control/cmd_vel'
+        self.scan_topic = '/robot/front_laser/scan'
 
         #create publisher passing it the vel_topic_name and msg_type
         self.pub = ProxyPublisher({self.vel_topic: Twist})

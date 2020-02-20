@@ -2,7 +2,7 @@
 <launch>
   <arg name="paused" default="false"/>
   <arg name="gazebo_gui" default="true"/>
-  <arg name="urdf_path" default="/home/user/catkin_ws/src/rbkairos_ur5_egh.urdf.xacro"/>
+  <arg name="urdf_path" default="$(find rbkairos_description_new)/robots/versions/rbkairos_ur5_egh.urdf.xacro"/>
 
   <!-- startup simulated world -->
   <include file="$(find gazebo_ros)/launch/empty_world.launch">

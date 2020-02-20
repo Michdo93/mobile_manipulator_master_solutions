@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<behavior name="pick and place">
+
+	<executable package_path="rbkairos_flexbe_behaviors.pick_and_place_sm" class="pickandplaceSM" />
+	<tagstring>grasp</tagstring>
+	<author>Rick</author>
+	<date>Thu Feb 20 2020</date>
+	<description>
+		dsdasd
+	</description>
+
+
+	<!-- Contained Behaviors -->
+
+	<!-- Available Parameters -->
+
+</behavior>

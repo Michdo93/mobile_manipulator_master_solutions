@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<behavior name="navigation behav">
+
+	<executable package_path="rbkairos_flexbe_behaviors.navigation_behav_sm" class="navigationbehavSM" />
+	<tagstring>navigation</tagstring>
+	<author>Rick</author>
+	<date>Thu Feb 20 2020</date>
+	<description>
+		dddd
+	</description>
+
+
+	<!-- Contained Behaviors -->
+
+	<!-- Available Parameters -->
+	<params>
+
+		<param type="text" name="tag" default="table" label="tag" hint="Sets the tag" />
+
+	</params>
+
+
+</behavior>

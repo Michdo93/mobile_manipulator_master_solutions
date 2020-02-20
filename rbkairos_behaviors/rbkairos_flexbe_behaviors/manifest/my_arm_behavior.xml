@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<behavior name="my_arm_behavior">
+
+	<executable package_path="rbkairos_flexbe_behaviors.my_arm_behavior_sm" class="my_arm_behaviorSM" />
+	<tagstring>arm</tagstring>
+	<author>Rick</author>
+	<date>Thu Feb 20 2020</date>
+	<description>
+		blab bla bla
+	</description>
+
+
+	<!-- Contained Behaviors -->
+
+	<!-- Available Parameters -->
+	<params>
+
+		<param type="numeric" name="_joint1" default="0" label="_joint1" hint="Sets the _joint1">
+			<min value="0" />
+			<max value="1" />
+		</param>
+
+		<param type="numeric" name="_joint2" default="0" label="_joint2" hint="Sets the _joint2">
+			<min value="0" />
+			<max value="1" />
+		</param>
+
+		<param type="numeric" name="_joint3" default="0" label="_joint3" hint="Sets the _joint3">
+			<min value="0" />
+			<max value="1" />
+		</param>
+
+		<param type="numeric" name="_joint4" default="0" label="_joint4" hint="Sets the _joint4">
+			<min value="0" />
+			<max value="1" />
+		</param>
+
+		<param type="numeric" name="_joint5" default="0" label="_joint5" hint="Sets the _joint5">
+			<min value="0" />
+			<max value="1" />
+		</param>
+
+		<param type="numeric" name="_joint6" default="0" label="_joint6" hint="Sets the _joint6">
+			<min value="0" />
+			<max value="1" />
+		</param>
+
+	</params>
+
+
+</behavior>

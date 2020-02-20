@@ -9,6 +9,8 @@
 
 from flexbe_core import Behavior, Autonomy, OperatableStateMachine, ConcurrencyContainer, PriorityContainer, Logger
 from rbkairos_flexbe_states.navigation_goal import NavGoalState
+from rbkairos_flexbe_states.place_object import PlaceObjectState
+from rbkairos_flexbe_states.pick_object import PickObjectState
 # Additional imports can be added inside the following tags
 # [MANUAL_IMPORT]
 
@@ -16,21 +18,20 @@ from rbkairos_flexbe_states.navigation_goal import NavGoalState
 
 
 '''
-Created on Mon Feb 17 2020
-@author: RDaneelOliaw
+Created on Thu Feb 20 2020
+@author: Rick T
 '''
-class NavigationBehaviourSM(Behavior):
+class warehousebehaviorSM(Behavior):
 	'''
-	Test for using ProxyActionClient
+	The full behavior of the master of mobile manipulators
 	'''
 
 
 	def __init__(self):
-		super(NavigationBehaviourSM, self).__init__()
-		self.name = 'Navigation Behaviour'
+		super(warehousebehaviorSM, self).__init__()
+		self.name = 'warehouse behavior'
 
 		# parameters of this behavior
-		self.add_parameter('my_tag', '')
 
 		# references to used behaviors
 
@@ -44,7 +45,7 @@ class NavigationBehaviourSM(Behavior):
 
 
 	def create(self):
-		# x:30 y:319, x:130 y:319
+		# x:406 y:396, x:209 y:485
 		_state_machine = OperatableStateMachine(outcomes=['finished', 'failed'])
 
 		# Additional creation code can be added inside the following tags
@@ -55,10 +56,30 @@ class NavigationBehaviourSM(Behavior):
 
 		with _state_machine:
 			# x:30 y:40
-			OperatableStateMachine.add('Navigatin Goal State',
-										NavGoalState(tag=self.my_tag),
-										transitions={'failed': 'failed', 'done': 'finished'},
+			OperatableStateMachine.add('Go to table',
+										NavGoalState(tag="table"),
+										transitions={'failed': 'failed', 'done': 'Grasp'},
 										autonomy={'failed': Autonomy.Off, 'done': Autonomy.Off})
+
+			# x:431 y:244
+			OperatableStateMachine.add('Release',
+										PlaceObjectState(),
+										transitions={'failed': 'failed', 'done': 'Go to table'},
+										autonomy={'failed': Autonomy.Off, 'done': Autonomy.Off},
+										remapping={'cube': 'cube', 'fail_ct': 'fail_ct', 'pick_result': 'pick_result'})
+
+			# x:427 y:92
+			OperatableStateMachine.add('Go to basket',
+										NavGoalState(tag="basket"),
+										transitions={'failed': 'failed', 'done': 'Release'},
+										autonomy={'failed': Autonomy.Off, 'done': Autonomy.Off})
+
+			# x:250 y:54
+			OperatableStateMachine.add('Grasp',
+										PickObjectState(),
+										transitions={'failed': 'failed', 'done': 'Go to basket'},
+										autonomy={'failed': Autonomy.Off, 'done': Autonomy.Off},
+										remapping={'cube': 'cube', 'fail_ct': 'fail_ct', 'pick_result': 'pick_result'})
 
 
 		return _state_machine
