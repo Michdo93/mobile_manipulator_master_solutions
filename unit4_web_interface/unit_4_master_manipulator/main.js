@@ -43,9 +43,9 @@ let vueApp = new Vue({
         //Action variables
         goal: null,
         action: {
-            goal: { total: 0 },
-            feedback: { progress: 0 },
-            result: { result: 0 },
+            goal: { behavior_name: "", arg_keys: [], arg_values: [], input_keys: [], input_values: [] },
+            feedback: { current_state: "" },
+            result: { outcome: "" },
             status: { status: 0, text: '' },
         }
     },
@@ -285,8 +285,8 @@ let vueApp = new Vue({
         sendGoal: function() {
             let actionClient = new ROSLIB.ActionClient({
                 ros: this.ros,
-                serverName: '/rb_kairos_action_service_as',
-                actionName: 'unit_4_web_interface_pkg/RBKairosAction'
+                serverName: '/flexbe/execute_behavior',
+                actionName: 'flexbe_msgs/BehaviorExecutionAction'
             })
 
             this.goal = new ROSLIB.Goal({

@@ -155,17 +155,17 @@
                         <h2 class="text-center bg-success" v-show="connected">ACTIONS ONLINE</h2>
                         <div>
                             <label>Goal</label>
-                            <input type="number" v-model.number="action.goal.total" />
+                            <input type="text" v-model.number="action.goal.behavior_name" />
                             <button :disabled="!connected || action.status.status == 1" @click="sendGoal">Start</button>
                             <button :disabled="!connected || ![1].includes(action.status.status)" @click="cancelGoal">Cancel</button>
                         </div>
                         <div>
                             <label>Feedback</label>
-                            <input type="number" disabled readonly="readonly" v-model="action.feedback.progress" />
+                            <input type="text" disabled readonly="readonly" v-model="action.feedback.current_state" />
                         </div>
                         <div>
                             <label>Result</label>
-                            <input type="number" disabled readonly="readonly" v-model="action.result.result" />
+                            <input type="text" disabled readonly="readonly" v-model="action.result.outcome" />
                         </div>
                         <div>
                             <label>Status</label>
