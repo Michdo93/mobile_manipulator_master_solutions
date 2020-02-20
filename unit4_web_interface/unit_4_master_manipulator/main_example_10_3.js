@@ -120,7 +120,7 @@ let vueApp = new Vue({
                 this.robotMarkers.push(robotMarker)
                 var poseTopic = new ROSLIB.Topic({
                     ros: this.ros,
-                    name: '/amcl_pose',
+                    name: '/robot/amcl_pose',
                     messageType: 'geometry_msgs/PoseWithCovarianceStamped'
                 });
                 this.topics.push(poseTopic)
