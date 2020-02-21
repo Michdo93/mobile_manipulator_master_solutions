@@ -4,7 +4,7 @@
     <!-- Run the map server -->
     <!-- If its Real robot-->
     <arg name="map_file" default="$(find rbkairos_navigation)/maps/$(arg map_name).yaml"/>
-    <arg name="laser_topic" default="/real_robot/merged_laser/scan"/>
+    <arg name="laser_topic" default="/robot/merged_laser/scan"/>
 
    <!-- Run the map server -->
    <include file="$(find rbkairos_navigation)/launch/map_provider.launch">
