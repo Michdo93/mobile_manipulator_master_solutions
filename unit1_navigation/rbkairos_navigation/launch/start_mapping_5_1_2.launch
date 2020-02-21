@@ -1,11 +1,7 @@
 <launch>
 
-    <arg name="real_robot" default="false"/>
-
     <!-- If its Simulated robot-->
-    <arg name="laser_topic" default="/robot/merged_laser/scan" unless="$(arg real_robot)"/>
-    <!-- If its Real robot-->
-    <arg name="laser_topic" default="/real_robot/merged_laser/scan" if="$(arg real_robot)"/>
+    <arg name="laser_topic" default="/robot/merged_laser/scan"/>
 
     <node pkg="gmapping" type="slam_gmapping" name="slam_gmapping" output="screen">
 
