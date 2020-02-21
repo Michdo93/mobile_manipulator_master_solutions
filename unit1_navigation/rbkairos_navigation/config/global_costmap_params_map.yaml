@@ -1,10 +1,9 @@
 global_costmap:
-  global_frame: /map
+  global_frame: /robot_map
   robot_base_frame: /robot_base_footprint
-  update_frequency: 5.0
+  update_frequency: 2.5
   static_map: true
 
   plugins:
   - {name: static,                  type: "costmap_2d::StaticLayer"}
-  - {name: obstacles_layer,         type: "costmap_2d::VoxelLayer"}
   - {name: inflation_layer,         type: "costmap_2d::InflationLayer"}

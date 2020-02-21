@@ -3,7 +3,8 @@ Panels:
     Help Height: 78
     Name: Displays
     Property Tree Widget:
-      Expanded: ~
+      Expanded:
+        - /Global Options1
       Splitter Ratio: 0.5
     Tree Height: 368
   - Class: rviz/Selection
@@ -416,7 +417,7 @@ Visualization Manager:
   Global Options:
     Background Color: 48; 48; 48
     Default Light: true
-    Fixed Frame: map
+    Fixed Frame: robot_map
     Frame Rate: 30
   Name: root
   Tools:
@@ -437,25 +438,25 @@ Visualization Manager:
   Views:
     Current:
       Class: rviz/Orbit
-      Distance: 19.7572002
+      Distance: 9.41984272
       Enable Stereo Rendering:
         Stereo Eye Separation: 0.0599999987
         Stereo Focal Distance: 1
         Swap Stereo Eyes: false
         Value: false
       Focal Point:
-        X: -1.14104354
-        Y: -0.971868813
-        Z: 1.24246109
+        X: 0.0611948743
+        Y: 0.194610417
+        Z: -0.153599232
       Focal Shape Fixed Size: true
       Focal Shape Size: 0.0500000007
       Invert Z Axis: false
       Name: Current View
       Near Clip Distance: 0.00999999978
-      Pitch: 0.87539798
+      Pitch: 0.930397987
       Target Frame: <Fixed Frame>
       Value: Orbit (rviz)
-      Yaw: 0.820398033
+      Yaw: 0.995398164
     Saved: ~
 Window Geometry:
   Displays:

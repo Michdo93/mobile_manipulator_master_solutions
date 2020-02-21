@@ -1,7 +1,7 @@
 local_costmap:
   global_frame: /robot_odom
   robot_base_frame: /robot_base_footprint
-  update_frequency: 5.0
+  update_frequency: 2.5
   static_map: false
   rolling_window: true
   width: 5.0

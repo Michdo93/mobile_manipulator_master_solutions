@@ -14,6 +14,7 @@
         <remap from ="cmd_vel" to="/robot/robotnik_base_control/cmd_vel"/>
         <remap from ="amcl_pose" to="/robot/amcl_pose"/>
         <!-- Publish scans from best pose at a max of 10 Hz -->
+        <param name="global_frame_id" value="robot_map"/>
         <param name="odom_model_type" value="omni"/>
         <param name="odom_alpha5" value="0.1"/>
         <param name="transform_tolerance" value="0.2"/>

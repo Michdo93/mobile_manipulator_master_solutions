@@ -38,7 +38,7 @@ class SendCoordinates(object):
             goal_tmp.orientation.w=rosparam.get_param(tag+'/orientation/w')
 
             goal.target_pose.pose=goal_tmp
-            goal.target_pose.header.frame_id='map'
+            goal.target_pose.header.frame_id='robot_map'
 
             client.wait_for_server()
             rospy.loginfo('Going to spot='+str(label))
@@ -63,5 +63,5 @@ class SendCoordinates(object):
 
 if __name__ == "__main__":
     rospy.init_node('send_coordinates_node', log_level=rospy.INFO)
-    send_coordinates_object = SendCoordinates("theconstruct")
+    send_coordinates_object = SendCoordinates("AlbertosPlace")
     rospy.spin() # mantain the service open.
