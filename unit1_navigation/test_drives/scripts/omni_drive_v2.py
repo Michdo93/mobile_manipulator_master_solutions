@@ -74,7 +74,7 @@ class RBKairosMover(object):
         return x_value, y_value, yaw
 
 
-    def check_movement(self, delta_x = None, delta_y = None, delta_angular = None):
+    def check_movement(self, delta_x = None, delta_y = None, delta_angular = None, movement_object= None):
         """
         Check that the x,y an dangular values have changes from first call the delta given
         When None this value wont be considered
@@ -132,15 +132,18 @@ class RBKairosMover(object):
             movement_achieved = delta_x_ok and delta_y_ok and delta_angular_ok
 
             try:
+                self._cmd_vel_pub.publish(movement_object)
                 rate.sleep()
             except rospy.ROSInterruptException:
                 # This is to avoid error when world is reseted, time when backwards.
                 pass
 
         if movement_achieved:
-            rospy.loginfo("Movement Achived")
+            rospy.loginfo("Movement Achived, Stopping")
+            self._cmd_vel_pub.publish(self._movement_class_stop)
         else:
             rospy.logerr("Movement NOT ACHIEVED")
+            
 
         return movement_achieved
 
@@ -151,7 +154,7 @@ class RBKairosMover(object):
         Move RB-Kairos in a square
         """
 
-    def move_rbkairos(self,dir, distance, l_speed=0.5, a_speed=0.5):
+    def move_rbkairos(self,dir, distance, l_speed=0.2, a_speed=0.5):
 
         lin_x = 0.0
         delta_x_distance = None
@@ -167,17 +170,17 @@ class RBKairosMover(object):
             lin_x = -1*l_speed
             delta_x_distance = -1*distance
         elif dir == "left":
-            lin_y = -1*l_speed
-            delta_y_distance = -1*distance
-        elif dir == "right":
             lin_y = l_speed
             delta_y_distance = distance
+        elif dir == "right":
+            lin_y = -1*l_speed
+            delta_y_distance = -1*distance
         elif dir == "turn_right":
-            ang_z = -1*a_speed
-            delta_angular_distance = -1*distance
-        elif dir == "turn_left":
             ang_z = a_speed
             delta_angular_distance = distance
+        elif dir == "turn_left":
+            ang_z = -1*a_speed
+            delta_angular_distance = -1*distance
         else:
             rospy.logerr("Movement not supported")
 
@@ -186,19 +189,23 @@ class RBKairosMover(object):
         self._movement_class.linear.y = lin_y
         self._movement_class.angular.x = ang_z
 
-        self._cmd_vel_pub.publish(self._movement_class)
-        self.check_movement(delta_x = delta_x_distance, delta_y = delta_y_distance, delta_angular = delta_angular_distance)
-        self._cmd_vel_pub.publish(self._movement_class_stop)
+        
+        self.check_movement(delta_x = delta_x_distance,
+                             delta_y = delta_y_distance,
+                              delta_angular = delta_angular_distance,
+                              movement_object = self._movement_class)
+        
 
 
 
 def odometry_check_test():
     rospy.init_node('talker', anonymous=True)
     rbkairos_movement = RBKairosMover()
-    rbkairos_movement.check_movement(delta_x=1.0)
-    rbkairos_movement.check_movement(delta_x=-1.0)
-    rbkairos_movement.check_movement(delta_y=1.0)
-    rbkairos_movement.check_movement(delta_y=-1.0)
+    square_side = 1.0
+    rbkairos_movement.check_movement(delta_x=square_side)
+    rbkairos_movement.check_movement(delta_x=-1*square_side)
+    rbkairos_movement.check_movement(delta_y=square_side)
+    rbkairos_movement.check_movement(delta_y=-1*square_side)
     rbkairos_movement.check_movement(delta_angular=1.57)
     rbkairos_movement.check_movement(delta_angular=-1.57)
 
@@ -207,7 +214,7 @@ def move_square_test():
     rospy.init_node('talker', anonymous=True, log_level=rospy.DEBUG)
     rbkairos_movement = RBKairosMover()
 
-    square_side = 1.0
+    square_side = 0.5
 
     rbkairos_movement.move_rbkairos(dir="forwards", distance=square_side)
     rbkairos_movement.move_rbkairos(dir="left", distance=square_side)
