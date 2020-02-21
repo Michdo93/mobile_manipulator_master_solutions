@@ -13,8 +13,8 @@ class RBKairosMover(object):
             self._cmd_vel_topic_name = "/robot/robotnik_base_control/cmd_vel"
             self._odometry_topic_name = "/robot/robotnik_base_control/odom"
         else:
-            self._cmd_vel_topic_name = "/robot/pad_teleop/cmd_vel"
-            self._odometry_topic_name = "/rbkairos/robotnik_base_control/odom"
+            self._cmd_vel_topic_name = "/robot/robotnik_base_control/cmd_vel"
+            self._odometry_topic_name = "/robot/robotnik_base_control/odom"
 
         self._movement_class = Twist()
         self._movement_class_stop = Twist()
