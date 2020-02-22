@@ -13,7 +13,7 @@
     </include>
 
     <include file="$(find unit2_manipulation)/launch/spawn_object.launch" >
-        <arg name="x" default="5.0"/>
+        <arg name="x" default="4.8"/>
         <arg name="y" default="4.0"/>
         <arg name="z" default="1.2"/>
         <arg name="roll" default="0"/>
@@ -25,7 +25,7 @@
 
     <include file="$(find unit2_manipulation)/launch/spawn_object.launch" >
         <arg name="x" default="4.8"/>
-        <arg name="y" default="4.0"/>
+        <arg name="y" default="3.8"/>
         <arg name="z" default="1.2"/>
         <arg name="roll" default="0"/>
         <arg name="pitch" default="0"/>
