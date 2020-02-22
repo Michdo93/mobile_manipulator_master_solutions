@@ -91,10 +91,10 @@ int ShapeGraspPlanner::createGrasp(const geometry_msgs::PoseStamped& pose,
   grasp.grasp_pose = pose;
 
   // defaults
-  grasp.pre_grasp_posture = makeGraspPosture(0.07);
-  grasp.grasp_posture = makeGraspPosture(0.036);
-  //grasp.pre_grasp_posture = makeGraspPosture(2.0);
-  //grasp.grasp_posture = makeGraspPosture(0.0);
+  //grasp.pre_grasp_posture = makeGraspPosture(0.07);
+  //grasp.grasp_posture = makeGraspPosture(0.036);
+  grasp.pre_grasp_posture = makeGraspPosture(2.0);
+  grasp.grasp_posture = makeGraspPosture(0.0);
   grasp.pre_grasp_approach = makeGripperTranslation(approach_frame_,
                                                     approach_min_translation_,
                                                     approach_desired_translation_);
@@ -116,7 +116,7 @@ int ShapeGraspPlanner::createGrasp(const geometry_msgs::PoseStamped& pose,
                                            pose.pose.orientation.z);
   // translate by x_offset, 0, z_offset
 
-  p = p * Eigen::Translation3d(0, 0.0, 0.2);
+  p = p * Eigen::Translation3d(0, -0.01, 0.020);
   //p = p * Eigen::Translation3d(x_offset, 0, 0.3);
   // rotate by 0, pitch, 0
   //p = p * quaternionFromEuler(0.0, gripper_pitch, 0.0);
@@ -173,8 +173,8 @@ int ShapeGraspPlanner::createGraspSeries(
     z = finger_depth_ - z;
 
   //double open = std::min(width + gripper_tolerance_, max_opening_);
-  double open = 0.07;
-  //double open = 2.0;
+  //double open = 0.07;
+  double open = 2.0;
 
   // Grasp along top of box
   for (double step = 0.0; step < depth/2.0; step += 0.1)

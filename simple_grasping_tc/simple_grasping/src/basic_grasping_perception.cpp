@@ -85,7 +85,7 @@ public:
     range_filter_.setFilterLimits(0, 0.8);
 
     // Subscribe to head camera cloud
-    cloud_sub_ = nh_.subscribe< pcl::PointCloud<pcl::PointXYZRGB> >("/robot/wrist_rgbd/depth/points",
+    cloud_sub_ = nh_.subscribe< pcl::PointCloud<pcl::PointXYZRGB> >("/robot/wrist_rgbd_camera/depth/color/points",
                                                                      1,
                                                                      &BasicGraspingPerception::cloudCallback,
                                                                      this);
