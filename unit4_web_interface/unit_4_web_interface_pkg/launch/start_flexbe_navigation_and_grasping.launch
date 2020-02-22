@@ -1,0 +1,23 @@
+<launch>
+
+    <arg name="launch_complete_rviz" default="true"/>
+
+    <!-- Spawn Needed objects -->
+    <include file="$(find unit2_manipulation)/launch/spawn_pick_and_stack_objects_table_pose.launch"/>
+
+    <!-- Start Complete Navigation Core Unit1 -->
+    <include file="$(find rbkairos_navigation)/launch/complete_main_navigation.launch" >
+        <arg name="spots_file_name" value="spots"/>
+        <arg name="navigate_with_map" value="true"/>
+        <arg name="launch_rviz" default="false"/>
+    </include>
+
+    <!-- Start Complete Grasping Core Unit2 -->
+    <include file="$(find unit2_manipulation)/launch/start_manipulaton_core.launch" >
+        <arg name="launch_rviz" default="false"/>
+    </include>    
+
+    <!-- Start Flexbe Unit3 -->
+    <include file="$(find unit_4_web_interface_pkg)/launch/start_flexbe_with_as.launch"/>
+
+</launch>

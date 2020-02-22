@@ -1,0 +1,10 @@
+<launch>
+
+    <!-- Start Flexbe core Core -->
+    <include file="$(find flexbe_onboard)/launch/behavior_onboard.launch" />
+
+    <!-- Start Flexbe Action Server -->
+    <node type="be_action_server" name="be_action_server_node" pkg="flexbe_widget" args=""/>
+
+
+</launch>
