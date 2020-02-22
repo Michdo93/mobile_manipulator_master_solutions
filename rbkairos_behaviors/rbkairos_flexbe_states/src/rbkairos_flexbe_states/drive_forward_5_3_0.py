@@ -5,7 +5,7 @@ from flexbe_core.proxy import ProxyPublisher, ProxySubscriberCached
 from geometry_msgs.msg import Twist
 from sensor_msgs.msg import LaserScan
 
-class GoFowardState(EventState):
+class GoFowardStateReal(EventState):
     '''
 	Driving state for a ground robot. This state allows the robot to drive forward a certain distance
     at a specified velocity/ speed.
@@ -19,7 +19,7 @@ class GoFowardState(EventState):
 
 	'''
     def __init__(self, speed, travel_dist, obstacle_dist, real_robot):
-        super(GoFowardState, self).__init__(outcomes=['failed', 'done'])
+        super(GoFowardStateReal, self).__init__(outcomes=['failed', 'done'])
         self._start_time = None
         self.data = None
         self._speed = speed

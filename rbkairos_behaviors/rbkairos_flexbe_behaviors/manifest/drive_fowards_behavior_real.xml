@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<behavior name="Drive Fowards Behavior Real">
+
+	<executable package_path="rbkairos_flexbe_behaviors.drive_fowards_behavior_real_sm" class="DriveFowardsBehaviorRealSM" />
+	<tagstring>drive</tagstring>
+	<author>duckfrost@theconstructsim.som</author>
+	<date>Sat Feb 22 2020</date>
+	<description>
+		Mod of drive forwards
+	</description>
+
+
+	<!-- Contained Behaviors -->
+
+	<!-- Available Parameters -->
+	<params>
+
+		<param type="numeric" name="my_speed" default="0.4" label="my_speed" hint="Sets the my_speed">
+			<min value="0" />
+			<max value="1" />
+		</param>
+
+		<param type="numeric" name="my_travel_dist" default="0" label="my_travel_dist" hint="Sets the my_travel_dist">
+			<min value="0" />
+			<max value="1" />
+		</param>
+
+		<param type="numeric" name="my_obstacle_dist" default="0" label="my_obstacle_dist" hint="Sets the my_obstacle_dist">
+			<min value="0" />
+			<max value="1" />
+		</param>
+
+		<param type="boolean" name="my_real_robot" default="False" label="my_real_robot" hint="Sets the my_real_robot" />
+
+	</params>
+
+
+</behavior>
