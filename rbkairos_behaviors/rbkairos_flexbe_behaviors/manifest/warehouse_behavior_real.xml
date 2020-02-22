@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<behavior name="warehouse behavior real">
+
+	<executable package_path="rbkairos_flexbe_behaviors.warehouse_behavior_real_sm" class="warehousebehaviorrealSM" />
+	<tagstring>warehouse</tagstring>
+	<author>Rick T</author>
+	<date>Thu Feb 20 2020</date>
+	<description>
+		The full behavior of the master of mobile manipulators, with real robot mods when needed
+	</description>
+
+
+	<!-- Contained Behaviors -->
+
+	<!-- Available Parameters -->
+	<params>
+
+		<param type="text" name="my_pick_location" default="table" label="my_pick_location" hint="Sets the my_pick_location" />
+
+		<param type="text" name="my_realease_location" default="basket" label="my_realease_location" hint="Sets the my_realease_location" />
+
+	</params>
+
+
+</behavior>
