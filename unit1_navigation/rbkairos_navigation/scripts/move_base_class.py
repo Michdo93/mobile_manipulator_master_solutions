@@ -63,5 +63,7 @@ class SendCoordinates(object):
 
 if __name__ == "__main__":
     rospy.init_node('send_coordinates_node', log_level=rospy.INFO)
-    send_coordinates_object = SendCoordinates("AlbertosPlace")
+    send_coordinates_object = SendCoordinates("home_env1")
+    send_coordinates_object = SendCoordinates("pick_env1")
+    send_coordinates_object = SendCoordinates("place_a_env1")
     rospy.spin() # mantain the service open.
