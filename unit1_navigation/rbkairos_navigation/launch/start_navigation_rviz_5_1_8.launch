@@ -3,6 +3,7 @@
     <arg name="navigate_with_map" default="true"/>
     <arg name="launch_rviz" default="true"/>
     <arg name="map_name" default="env1_topfloor"/>
+    <arg name="spots_file_name" default="$(arg map_name)"/>
 
     <!-- We load the Spots paramatere locations-->
     <rosparam file="$(find rbkairos_navigation)/spots/$(arg spots_file_name).yaml" command="load" />

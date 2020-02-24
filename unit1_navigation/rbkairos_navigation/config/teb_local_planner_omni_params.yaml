@@ -23,10 +23,10 @@ TebLocalPlannerROS:
 
   # Robot
 
-  max_vel_x: 1.2
+  max_vel_x: 0.3
   max_vel_x_backwards: 0.15
   max_vel_theta: 0.2
-  max_vel_y: 0.5 # not used, is differential
+  max_vel_y: 0.3 # not used, is differential
   acc_lim_y: 0.2 # not used, is differential
   acc_lim_x: 0.2
   acc_lim_theta: 0.2

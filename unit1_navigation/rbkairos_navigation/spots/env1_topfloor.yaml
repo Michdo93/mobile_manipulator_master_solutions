@@ -1,0 +1,25 @@
+### This is the Spot Saving File ###
+basket:
+    position:
+        x: 0.733628581774
+        y: 0.487992603064
+        z: 0.0
+
+    orientation:
+        x: 0.0
+        y: 0.0
+        z: 0.367792745703
+        w: 0.929907789089
+
+table:
+    position:
+        x: 8.94697482857
+        y: 7.62124167081
+        z: 0.0
+
+    orientation:
+        x: 0.0
+        y: 0.0
+        z: -0.640149696865
+        w: 0.768250197269
+
